@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://en.wikipedia.org/wiki/Box_spread",
+    "title": "Box Spread — Wikipedia",
+    "what_it_covers": "Complete definition of 4-leg options box spread, payoff math at all underlying price levels, put-call parity derivation, arbitrage-free pricing, borrowing/lending mechanics, WSB Robinhood incident (Jan 2019: $57k loss on $5k, $212k exposure), American vs European risk, references to CME and CBOE articles"
+  },
+  {
+    "url": "https://www.cmegroup.com/articles/2024/index-options-box-spreads-as-financing-tool.html",
+    "title": "Index Options Box Spreads as Financing Tool — CME Group (April 2024)",
+    "what_it_covers": "Authoritative CME guide: exact box spread structure using ES options on futures, numerical example (1996.15 index points net premium → $99,807.50, payoff $100,000, implied rate ~5.35% annualized), ACT/360 rate formula, settlement timing nuances (T+1 cashflow), recent SOFR vs box rate trends (30-day median 31 bps premium, 90-day 20 bps premium), structural advantages over term repo, CME December 2022 incorporation of box rates into settlement prices, $900M+ avg daily notional"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Butterfly_(options)",
+    "title": "Butterfly (Options) — Wikipedia",
+    "what_it_covers": "Options butterfly: long/short definitions, wings and body terminology, payoff formula, variations (iron butterfly, condor, broken wings, dragonfly, Christmas tree), margin requirements (Reg-T), put-call parity based construction using puts or calls"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Calendar_spread",
+    "title": "Calendar Spread — Wikipedia",
+    "what_it_covers": "Definition of horizontal/time spread for both futures and options, near vs far leg conventions, use for implied volatility differences, diagonal vs horizontal spread distinctions"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Contango",
+    "title": "Contango — Wikipedia",
+    "what_it_covers": "Contango vs backwardation definitions, theory of storage cost-of-carry formula F(T)=S*e^((r+u-y)*T), Keynes normal backwardation theory, Hicks contango theory, commodity producer/speculator hedging pressure, crude oil curve dynamics including super-contango events"
+  },
+  {
+    "url": "https://app.syntheticfi.com/box-spread",
+    "title": "What is a box spread synthetic loan? — SyntheticFi (2025)",
+    "what_it_covers": "Retail application: SPX box spread as borrowing vehicle. Example: short 5000C + short 6000P + long 5000P + long 6000C → receive $95k now, repay $100k at expiry. Clearing house guarantee eliminates early exercise risk on SPX (European). Withdrawal mechanics for retail investors."
+  },
+  {
+    "url": "https://www.cboe.com/insights/posts/long-dated-box-spreads-a-better-way-to-buy-a-home-updated/",
+    "title": "Long-Dated Box Spreads: A Better Way to Buy a Home — CBOE (March 2025)",
+    "what_it_covers": "Extended maturity box spread for retail large-purchase financing, CBOE SPX perspective, comparison vs mortgage/HELOC/margin loan rates"
+  },
+  {
+    "url": "https://old.reddit.com/r/FuturesTrading/search?q=butterfly+spread+crude+oil&sort=top&restrict_sr=on",
+    "title": "r/FuturesTrading Search: butterfly spread crude oil",
+    "what_it_covers": "Practitioner discussion: SPAN margin efficiency (30-50% reduction vs Reg-T), Section 1256 60/40 tax treatment for futures/futures options, cross-commodity decorrelation (CL vs ZS vs 6J), comparison of futures vs equity options for spread trading"
+  },
+  {
+    "url": "https://old.reddit.com/r/options/search?q=box+spread+financing&sort=top&restrict_sr=on",
+    "title": "r/options Search: box spread financing",
+    "what_it_covers": "Community discussion of SPX 1-box trades, retail vs institutional box spread use, risks of American-style box spreads, thread links to real trader experiences"
+  },
+  {
+    "url": "https://old.reddit.com/r/wallstreetbets/search?q=box+spread+loan+robinhood&sort=top",
+    "title": "r/wallstreetbets Search: box spread loan Robinhood",
+    "what_it_covers": "WSB community context around the 2019 box spread blowup, 'infinite money glitch' meme, post-incident discussion of American vs European option risk"
+  },
+  {
+    "url": "https://old.reddit.com/r/options/search?q=1box+SPX+box+spread+borrow&sort=top&restrict_sr=on",
+    "title": "r/options Search: 1box SPX box spread borrow",
+    "what_it_covers": "Specific SPX 1-box trade mechanics, borrowing at below-prime rates using European index options, community education threads"
+  },
+  {
+    "url": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.contractSpecs.html",
+    "title": "WTI Crude Oil (CL) Contract Specifications — CME Group",
+    "what_it_covers": "CL contract specs: 1,000 barrels per contract, $0.01/bbl minimum tick ($10/contract), NYMEX clearing, American-style options, expiry schedule, Cushing OK physical delivery, MCL micro contract (100 barrels)"
+  },
+  {
+    "url": "https://old.reddit.com/r/algotrading/search?q=futures+butterfly+spread+CL&sort=top&restrict_sr=on",
+    "title": "r/algotrading Search: futures butterfly spread CL",
+    "what_it_covers": "Algorithmic trading approaches to crude oil futures calendar and butterfly spreads, backtesting approaches, execution challenges with multi-leg futures orders"
+  }
+]

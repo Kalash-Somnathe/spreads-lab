@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Arbitrage Playbook · Spreads Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head><body class="no-js"><script>document.body.classList.remove('no-js')</script>
+
+<section style="padding-top:120px"><div class="wrap">
+  <div class="kicker reveal">05 — The Arbitrage Playbook</div>
+  <h2 class="h-sec reveal">Box, fly, carry — the geometry of "free" money.</h2>
+  <p class="lede reveal">Three structures define spread arbitrage. Most are <i>arbitraged away</i> in liquid markets — which is exactly why knowing the no-arb price tells you where real mispricing (and real risk) lives. Every figure here is cited in <span class="mono">/research/01–04</span>.</p>
+
+  <div class="grid3" style="margin-top:38px">
+    <div class="card reveal">
+      <div class="num">STRUCTURE · 01</div><h3>The Box Spread</h3>
+      <p>A 4-leg options box (bull call + bear put, same strikes/expiry) locks a <b>known payoff</b> = strike width. It's a synthetic zero-coupon loan: SPX European boxes trade <mark>$900M+ notional/day</mark> as a cleared repo market, financing at <span class="gold">SOFR + 20–31 bps</span>. CME has settled options off box rates since Dec 2022.</p>
+      <div class="payoff" id="boxPayoff"></div>
+      <div class="formula">Fair value = (K₂ − K₁) · e^(−rT)<br><span class="dim">// pure arb gone — MMs close it in ms</span><br><span class="crim">// American options ⇒ early assignment</span></div>
+      <p class="src" style="margin-top:10px"><span class="crim">⚠ WSB 2019:</span> $57k loss on a $5k account — used American equity options, got assigned. Boxes are riskless <b>only on European</b> (SPX/ES). <span class="dim">[01]</span></p>
+    </div>
+    <div class="card reveal">
+      <div class="num">STRUCTURE · 02</div><h3>The Butterfly (Fly)</h3>
+      <p>+1 near / −2 middle / +1 far. Pure bet on <b>curvature</b> — the 2nd derivative of the curve. It profits when the belly bends vs the wings, with near-zero level/slope risk. Capital edge is huge: SPAN margins a CL fly at <mark>~$200–800</mark> vs <span class="dim">~$6,500</span> for an outright — <span class="gold">90%+ less</span>.</p>
+      <div class="payoff" id="flyPayoff"></div>
+      <div class="formula">Fly = S(t₁,t₂) − S(t₂,t₃)<br>= P₁ − 2·P₂ + P₃<br><span class="dim">// curve encodes physical info ⇒ not</span><br><span class="dim">// fully arbed away (unlike option boxes)</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="num">STRUCTURE · 03</div><h3>Cash-and-Carry</h3>
+      <p>The hard no-arb bound from cost-of-carry. If contango exceeds full carry, buy physical front, store it, sell the back — a <b>locked, financed</b> profit. The 2009 & 2020 floating-storage trades ran this at supertanker scale.</p>
+      <div class="payoff" id="carryPayoff"></div>
+      <div class="formula">F(T) = S · e^((r + u − y)·T)<br><span class="dim">// u = storage, y = convenience yield</span><br><span class="crim">// Apr 2020: Cushing full → CL −$37.63</span></div>
+      <p class="src" style="margin-top:10px">The bound only holds <b>while storage exists</b>. When it runs out, spreads blow past any carry model. <span class="dim">[01/02]</span></p>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:26px">
+    <div class="panel reveal">
+      <h3 style="font-size:22px">Why retail box-arb is dead</h3>
+      <p class="dim" style="font-size:15px">The "alligator spread" problem: a box crosses <b>four</b> bid-ask spreads plus commissions. At $0.05/leg × 4 = $0.20 slippage, you've eaten any theoretical edge before you start. Market makers close real mispricings in milliseconds. The <i>financing</i> use (borrow/lend at the box rate) is real; the <i>arbitrage</i> profit is not.</p>
+    </div>
+    <div class="panel reveal">
+      <h3 style="font-size:22px">Why the fly still pays</h3>
+      <p class="dim" style="font-size:15px">Unlike an option box — whose payoff is mechanically fixed — a futures curve encodes <i>physical</i> information that evolves continuously: OPEC cycles, refinery turnarounds, inventory shocks, seasonal demand. That creates genuine, recurring dislocations in curvature that a pure-arb desk can't fully erase. The fly is the cleanest, cheapest way to express them.</p>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:40px">
+    <div class="kicker">From the desk — FinTwit pulse</div>
+    <h3 style="font-size:clamp(24px,4vw,40px);font-weight:300;font-family:var(--serif);max-width:20ch">What practitioners are actually saying.</h3>
+    <p class="dim" style="font-size:16px;max-width:680px;margin-top:14px">Harvested live from X (handles cited). The calendar spread isn't a textbook abstraction to these traders — it's their physical-balance gauge. Full pass in <span class="mono gold">/research/04_twitter_x.md</span>.</p>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card reveal">
+      <div class="num teal">@akylles · @JKempEnergy · @Rory_Johnston</div>
+      <h3 style="font-size:21px">The M1–M2 spread is the truth serum</h3>
+      <p>The front time-spread is the canonical read on <i>real</i> supply tightness vs geopolitical froth. Normal WTI M1–M2 backwardation sits ~<mark>$0.40–0.60/bbl</mark>; the Mar-2026 Hormuz scare peaked near <span class="crim">~$6/bbl — a 10+σ extreme</span>.</p>
+    </div>
+    <div class="card reveal">
+      <div class="num teal">@JavierBlas · @TradeLinesEF</div>
+      <h3 style="font-size:21px">Headlines flip the regime in hours</h3>
+      <p>Time-spreads fell <mark>30–50%</mark> on Hormuz-deal rumours within 24–48h while flat price stayed backwardated. "Steep backwardation = disruption premium, not structural." Any mean-reversion calendar trade must respect headline-driven intraday flips.</p>
+    </div>
+    <div class="card reveal">
+      <div class="num teal">@PermianPirate · physical trader, Geneva</div>
+      <h3 style="font-size:21px">Backwardation self-corrects</h3>
+      <p>In backwardation, physical holders dump the front month to capture carry — which itself compresses the spread. A built-in mean-reversion force. Flat price tanking on rumours while the arb widens = the physical market isn't buying the paper move.</p>
+    </div>
+    <div class="card reveal">
+      <div class="num teal">@navnoorquant · @sev_kach</div>
+      <h3 style="font-size:21px">USO is the retail trap</h3>
+      <p>USO bleeds <mark>50%+ annually</mark> in contango via negative roll yield. Even a correct directional view fails when routed through an ETF in contango. Direct futures calendar spreads are the clean vehicle to harvest the same roll — not pay it.</p>
+    </div>
+  </div>
+  <p class="src reveal" style="margin-top:24px" id="researchNote">Deep-dive sources — box financing &amp; SPAN margin, the 2020 storage break, practitioner takes (Reddit + FinTwit/X) — in <span class="gold">/research/01–04_*.md</span>. <span class="dim">FinTwit handles cited as posted; claims are practitioner opinion, not verified fact.</span></p>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="gold mono">SPREADS·LAB</div>
+  <div class="footlinks"><a href="correlation.html">← Correlation</a><a href="ev-game.html">EV Game →</a></div>
+  <div>Data — <span class="dim" id="footData"></span></div>
+  <div class="tagwarn">⚠ Educational research artifact. Not investment advice.</div>
+</div></footer>
+
+<script src="assets/data.js"></script><script src="assets/site.js"></script><script src="assets/charts.js"></script>
+<script>window.SL_INIT=function(){
+  payoffSVG('#boxPayoff',[[0,1],[1,1],[2,1],[3,1]],getCol('--gold'),['low','high']);
+  payoffSVG('#flyPayoff',[[0,0],[1,2.2],[2,0]],getCol('--blue'),['wing','wing']);
+  payoffSVG('#carryPayoff',[[0,0],[1,.6],[2,1.4],[3,2.4]],getCol('--teal'),['carry','contango']);
+}</script>
+</body></html>

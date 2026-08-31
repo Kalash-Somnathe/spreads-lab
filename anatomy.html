@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Anatomy & Naming · Spreads Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head><body class="no-js"><script>document.body.classList.remove('no-js')</script>
+
+<section style="padding-top:120px"><div class="wrap">
+  <div class="kicker reveal">01 — Anatomy & Naming</div>
+  <h2 class="h-sec reveal">A spread is a verb spelled in two months.</h2>
+  <p class="lede reveal">Each contract is <span class="mono">CL</span> + <span class="mono">month-code</span> + <span class="mono">year</span>. The exchange quotes the <i>difference</i> of two legs as one tradeable instrument. We read them in plain English — front month first: <span class="gold">Dec–Dec</span>, <span class="gold">Dec–Jun</span>, <span class="gold">Jun–Jul</span>.</p>
+
+  <div class="grid2" style="margin-top:40px">
+    <div class="panel glow reveal">
+      <div class="mono dim" style="font-size:11px;letter-spacing:.2em;margin-bottom:16px">MONTH CODES · F G H J K M N Q U V X Z = Jan…Dec</div>
+      <div class="builder">
+        <div class="field"><label>Front leg (buy)</label><select id="bFront"></select></div>
+        <div class="field"><label>Back leg (sell)</label><select id="bBack"></select></div>
+        <div class="field"><label>Year</label><select id="bYear"></select></div>
+      </div>
+      <div class="ticket" style="margin-top:22px">
+        <div class="sym" id="bSym">CLZ5–CLZ6</div>
+        <div class="nm" id="bName">Dec25 – Dec26</div>
+        <div class="meta" id="bMeta"></div>
+      </div>
+      <p class="dim" style="font-size:13px;margin-top:16px">Try <b>Z / Z</b> → the classic 12-month <span class="gold">Dec–Dec</span> "red". Or <b>Z / M</b> → <span class="gold">Dec–Jun</span>. Or <b>M / N</b> → <span class="gold">Jun–Jul</span>, the most-liquid 1-month.</p>
+    </div>
+    <div class="panel reveal">
+      <h3 style="font-size:24px;margin-bottom:14px">The two readings of one number</h3>
+      <p class="dim" style="font-size:15px">The spread = <span class="mono">front − back</span>. Its <b>sign</b> is the entire market regime in one tick:</p>
+      <div style="margin-top:18px;display:flex;flex-direction:column;gap:14px">
+        <div style="border-left:3px solid var(--back);padding:10px 16px;background:#0c100e">
+          <div class="mono gold" style="font-size:15px">SPREAD &gt; 0 · BACKWARDATION</div>
+          <div class="dim" style="font-size:14px">Front richer than back. Tight supply, scarcity premium, inventories draining. The curve slopes <b>down</b> in time. Bullish for holders — you earn positive <mark>roll yield</mark>.</div>
+        </div>
+        <div style="border-left:3px solid var(--cont);padding:10px 16px;background:#0c100e">
+          <div class="mono teal" style="font-size:15px">SPREAD &lt; 0 · CONTANGO</div>
+          <div class="dim" style="font-size:14px">Back richer than front. Glut, storage filling, weak demand. The curve slopes <b>up</b>. Holding costs you roll yield — it bleeds passive ETFs like USO <mark>~10–15%/yr</mark> and is exactly what a calendar trader harvests.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:26px">
+    <div class="card reveal"><div class="num">WHY SPREADS</div><h3>Low-vol by construction</h3><p>Both legs share the oil price (LEVEL). Long one, short the other and that shared move nets out — you're left holding only the <i>shape</i>. Lower vol → lower drawdown, the hard constraint.</p></div>
+    <div class="card reveal"><div class="num">WHY SPREADS</div><h3>They mean-revert</h3><p>An outright price trends and gaps. A spread breathes around a fair value tied to storage economics. That's a statistical edge an outright simply doesn't offer.</p></div>
+    <div class="card reveal"><div class="num">WHY SPREADS</div><h3>Capital-efficient</h3><p>SPAN's inter-month margin credits make a calendar spread cost <mark>~10×</mark> less margin than an outright — the structural reason this is viable on a small prop account.</p></div>
+  </div>
+  <p class="big-quote reveal gold" style="margin-top:48px">"Price tells you where oil is. The curve tells you what the market is afraid of."</p>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="gold mono">SPREADS·LAB</div>
+  <div class="footlinks"><a href="index.html">Home</a><a href="curve.html">Curve →</a></div>
+  <div>Data — <span class="dim" id="footData"></span></div>
+  <div class="tagwarn">⚠ Educational research artifact. Not investment advice.</div>
+</div></footer>
+
+<script src="assets/data.js"></script><script src="assets/site.js"></script><script src="assets/charts.js"></script>
+<script>window.SL_INIT=function(){initBuilder();}</script>
+</body></html>

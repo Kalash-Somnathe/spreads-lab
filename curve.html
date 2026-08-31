@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The Forward Curve · Spreads Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head><body class="no-js"><script>document.body.classList.remove('no-js')</script>
+
+<section style="padding-top:120px"><div class="wrap">
+  <div class="kicker reveal">02 — The Forward Curve, In Motion</div>
+  <h2 class="h-sec reveal">Eight years of contango and fear, on one slider.</h2>
+  <p class="lede reveal">We chain the consecutive 1-month spreads on a single day to rebuild the <i>relative</i> shape of the curve. Drag through time — it opens on <span class="gold">2020-04-21</span>, the deepest super-contango in history, the day WTI printed −$37.63.</p>
+
+  <div class="panel glow reveal" style="margin-top:36px">
+    <div class="scrub">
+      <span class="mono dim">2018</span>
+      <input type="range" id="curveSlider" min="0" value="0"/>
+      <span class="mono dim">2026</span>
+      <span class="date" id="curveDate">—</span>
+    </div>
+    <div id="curveChart"></div>
+    <div class="legend" style="margin-top:14px">
+      <span><i style="background:var(--back)"></i>Backwardation (down-sloping)</span>
+      <span><i style="background:var(--cont)"></i>Contango (up-sloping)</span>
+      <span id="curveRegime" class="mono"></span>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:26px">
+    <div class="card reveal"><div class="num">TENOR LADDER</div><h3>Spread grows with distance</h3>
+      <p>Average |spread| widens monotonically with tenor — the cost of carry stacks. Mean spread by tenor, from our 421-spread universe:</p>
+      <div id="tenorBars" style="margin-top:16px"></div></div>
+    <div class="card reveal"><div class="num">SEASONALITY</div><h3>The calendar has a memory</h3>
+      <p>Average 1-month spread by front-month. M1–M2 runs <span class="teal">weakest (contango) Mar–Apr</span> (refinery turnarounds, pre-driving) and <span class="gold">strongest (backwardation) Jun–Jul</span> (peak driving demand, Cushing draws).</p>
+      <div id="seasonChart" style="margin-top:16px"></div></div>
+    <div class="card reveal"><div class="num">CARRY ARBITRAGE</div><h3>The no-arb floor</h3>
+      <p>Contango can't run deeper than the full cost of carry, or storage arb closes it:</p>
+      <div class="formula">Spread ≥ −(Storage + Fin + Ins)<br><span class="dim">// storage ~$0.40–0.60 + fin ~$0.33 /bbl/mo</span><br><span class="teal">// normal floor ≈ −$0.80 to −$1.10/mo</span><br><span class="crim">// Apr-2020: floor broke → past −$6/mo</span></div>
+      <p style="margin-top:12px;font-size:13px">Spread <i>below</i> the floor = crisis regime, <b>not</b> a mean-reversion buy. When contango &gt; carry: <span class="gold">buy front, store, sell back, lock it.</span></p></div>
+  </div>
+
+  <div class="panel reveal" style="margin-top:26px">
+    <h3 style="font-size:22px;margin-bottom:8px">How to read this chart</h3>
+    <p class="dim" style="font-size:15px;max-width:760px">Each point is one delivery month; the line is the cumulative sum of the consecutive 1-month spreads, i.e. the curve's <i>relative</i> level. A line sloping <span class="gold">down</span> = backwardation (front months priced higher = scarcity). A line sloping <span class="teal">up</span> = contango (deferred months priced higher = glut + storage). The steeper it tilts, the stronger the regime — and the more a calendar spread is worth.</p>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="gold mono">SPREADS·LAB</div>
+  <div class="footlinks"><a href="anatomy.html">← Anatomy</a><a href="universe.html">Universe →</a></div>
+  <div>Data — <span class="dim" id="footData"></span></div>
+  <div class="tagwarn">⚠ Educational research artifact. Not investment advice.</div>
+</div></footer>
+
+<script src="assets/data.js"></script><script src="assets/site.js"></script><script src="assets/charts.js"></script>
+<script>window.SL_INIT=function(){initCurve();initTenorBars();initSeason();}</script>
+</body></html>

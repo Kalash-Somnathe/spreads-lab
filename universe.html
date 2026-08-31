@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The Universe · Spreads Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head><body class="no-js"><script>document.body.classList.remove('no-js')</script>
+
+<section style="padding-top:120px"><div class="wrap">
+  <div class="kicker reveal">03 — The Universe</div>
+  <h2 class="h-sec reveal">421 spreads. 48 month-pairs. One liquid core.</h2>
+  <p class="lede reveal">Every dot is a real expiring instrument: x = tenor, y = lifetime volume (log), size ∝ bars, colour = average regime. The 1-month tenor carries <b>274M</b> of the <b>~400M</b> total volume — that's where the edge is tradeable. Hover any dot; filter by tenor; sort the table.</p>
+
+  <div class="filters reveal" style="margin-top:34px" id="tenorFilters">
+    <button class="on" data-t="all">ALL</button><button data-t="1">1-MONTH</button>
+    <button data-t="3">3-MONTH</button><button data-t="6">6-MONTH</button><button data-t="12">12-MO · DEC–DEC</button>
+  </div>
+  <div class="panel glow reveal"><div id="scatter"></div>
+    <div class="legend" style="margin-top:10px">
+      <span><i style="background:var(--back)"></i>avg backwardation</span>
+      <span><i style="background:var(--cont)"></i>avg contango</span>
+      <span class="dim">· bubble area ∝ #bars · hover for detail</span></div>
+  </div>
+
+  <div class="grid4 reveal" style="margin-top:26px">
+    <div class="card"><div class="num">1-MONTH</div><h3 style="font-size:30px">274M</h3><p>vol · 107 spreads · the liquid core</p></div>
+    <div class="card"><div class="num">3-MONTH</div><h3 style="font-size:30px">62M</h3><p>vol · 107 spreads</p></div>
+    <div class="card"><div class="num">6-MONTH</div><h3 style="font-size:30px">40M</h3><p>vol · 107 spreads</p></div>
+    <div class="card"><div class="num">12-MONTH</div><h3 style="font-size:30px">23M</h3><p>vol · 100 spreads · Dec–Dec reds</p></div>
+  </div>
+
+  <div class="panel reveal" style="margin-top:26px">
+    <div class="mono dim" style="font-size:11px;letter-spacing:.2em;margin-bottom:12px">TOP BY LIFETIME VOLUME — click headers to sort</div>
+    <div style="overflow-x:auto"><table id="uniTable"><thead><tr>
+      <th data-k="name">Spread</th><th data-k="sym">Symbol</th><th data-k="tenor">Tenor</th>
+      <th data-k="vol">Volume</th><th data-k="avg">Avg spread</th><th data-k="std">σ</th>
+      <th data-k="min">Min</th><th data-k="max">Max</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="wrap">
+  <div class="kicker reveal">Mean Reversion</div>
+  <h2 class="h-sec reveal">The spread always comes home.</h2>
+  <p class="lede reveal">A single outright price trends and gaps. A spread breathes around a mean — the statistical foundation of the whole game. Here's a flagship spread's full life with its mean and ±2σ band. Trade the band, not the trend.</p>
+  <div class="panel reveal" style="margin-top:34px">
+    <div class="filters" id="flagPick"></div>
+    <div id="tsChart"></div>
+    <div class="legend" style="margin-top:12px">
+      <span><i style="background:var(--gold)"></i>spread close</span>
+      <span><i style="background:var(--ink-dim)"></i>mean</span>
+      <span><i style="background:rgba(59,184,164,.4)"></i>±2σ band</span>
+      <span id="tsStats" class="mono"></span></div>
+  </div>
+  <p class="big-quote reveal gold" style="margin-top:44px">"Buy the −2σ, sell the mean. The carry pays you to wait."</p>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="gold mono">SPREADS·LAB</div>
+  <div class="footlinks"><a href="curve.html">← Curve</a><a href="correlation.html">Correlation →</a></div>
+  <div>Data — <span class="dim" id="footData"></span></div>
+  <div class="tagwarn">⚠ Educational research artifact. Not investment advice.</div>
+</div></footer>
+
+<script src="assets/data.js"></script><script src="assets/site.js"></script><script src="assets/charts.js"></script>
+<script>window.SL_INIT=function(){initScatter();initTable();initTimeseries();}</script>
+</body></html>

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.db
+*.db-shm
+*.db-wal
+*.parquet
+.vscode/
+.idea/
+legacy_singlepage.html

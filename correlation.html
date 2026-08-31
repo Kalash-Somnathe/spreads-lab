@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Correlation & Structure · Spreads Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head><body class="no-js"><script>document.body.classList.remove('no-js')</script>
+
+<section style="padding-top:120px"><div class="wrap">
+  <div class="kicker reveal">04 — Correlation & Structure</div>
+  <h2 class="h-sec reveal">Spreads move as a family.</h2>
+  <p class="lede reveal">Daily-return correlation of 12 contemporaneous spreads (2022). Adjacent spreads run <b>~0.85+</b> together; distant ones decouple. This is exactly why a <b>butterfly</b> (+1 / −2 / +1) cancels the shared level and isolates pure <i>curvature</i> — the cheapest, lowest-margin way to trade shape. Hover any cell.</p>
+  <div class="grid2" style="margin-top:36px;grid-template-columns:1.1fr .9fr">
+    <div class="panel glow reveal"><div id="heatmap" class="heat"></div>
+      <div class="legend" style="margin-top:12px"><span><i style="background:var(--gold)"></i>+ correlated</span><span><i style="background:var(--teal)"></i>− correlated</span><span class="dim">· diagonal = 1.0</span></div>
+    </div>
+    <div class="panel reveal">
+      <h3 style="font-size:23px">The 3-factor curve</h3>
+      <p class="dim" style="font-size:15px">PCA of any futures curve collapses to three orthogonal moves that explain &gt;95% of variance:</p>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+        <div class="formula"><span class="gold">LEVEL</span> <span class="dim">·PC1 ~70%</span> — whole curve shifts. A long spread is nearly immune (both legs move).</div>
+        <div class="formula"><span class="teal">SLOPE</span> <span class="dim">·PC2 ~15%</span> — contango↔backwardation tilt. This is what a <b>calendar spread</b> trades.</div>
+        <div class="formula"><span style="color:var(--blue)">CURVATURE</span> <span class="dim">·PC3 ~7%</span> — the belly bends. This is what a <b>butterfly</b> trades.</div>
+      </div>
+      <p class="dim" style="font-size:14px;margin-top:16px">Because adjacent spreads correlate so tightly (our 2022 set: <span class="gold">ρ ≈ 0.88</span> adjacent), a fly's net exposure to LEVEL and SLOPE ≈ 0 — you hold the cleanest signal on the curve. SPAN's inter-month credits then margin it at <mark>~10× less</mark> capital than an outright.</p>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:26px">
+    <div class="card reveal"><div class="num">DECAY</div><h3>Correlation fades with distance</h3><p>Adjacent month-pairs share the same storage economics and convenience yield, so they move near-lockstep. Push the tenors apart and the link decays roughly exponentially — distant spreads answer to different parts of the curve.</p></div>
+    <div class="card reveal"><div class="num">COINTEGRATION</div><h3>The legs are tied together</h3><p>The two legs of a spread are cointegrated — they wander, but not apart. That's what makes the spread itself stationary-ish and mean-reverting. Engle-Granger / Johansen formalise it; OU models the reversion.</p><div class="formula">half-life = ln 2 / θ</div></div>
+    <div class="card reveal"><div class="num">STRESS</div><h3>Correlation breaks when it matters</h3><p>In April 2020 the tidy correlation structure shattered — a physical storage squeeze, not a statistical wiggle. Any model calibrated on calm history had no signal. Risk overlays (inventory, hard stops) are non-negotiable.</p></div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="gold mono">SPREADS·LAB</div>
+  <div class="footlinks"><a href="universe.html">← Universe</a><a href="arbitrage.html">Arbitrage →</a></div>
+  <div>Data — <span class="dim" id="footData"></span></div>
+  <div class="tagwarn">⚠ Educational research artifact. Not investment advice.</div>
+</div></footer>
+
+<script src="assets/data.js"></script><script src="assets/site.js"></script><script src="assets/charts.js"></script>
+<script>window.SL_INIT=function(){initHeatmap();}</script>
+</body></html>

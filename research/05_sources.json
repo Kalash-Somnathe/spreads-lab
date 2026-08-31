@@ -1,0 +1,136 @@
+{
+  "document": "05_ev_market_making_game.md",
+  "generated": "2026-06-01",
+  "sources": [
+    {
+      "id": 1,
+      "label": "wikipedia-expected-value",
+      "url": "https://en.wikipedia.org/wiki/Expected_value",
+      "title": "Expected value — Wikipedia",
+      "sections_used": ["Definition", "Tail-sum formula", "Properties", "Inequalities"],
+      "access_date": "2026-06-01",
+      "notes": "Primary definition source. E[X] = Σ p_i·x_i, linearity, law of total expectation."
+    },
+    {
+      "id": 2,
+      "label": "wikipedia-variance",
+      "url": "https://en.wikipedia.org/wiki/Variance",
+      "title": "Variance — Wikipedia",
+      "sections_used": ["Definition", "Examples — Fair die"],
+      "access_date": "2026-06-01",
+      "notes": "E[1d6] = 3.5, Var(1d6) = 35/12 ≈ 2.917. Confirmed numeric examples."
+    },
+    {
+      "id": 3,
+      "label": "wikipedia-market-maker",
+      "url": "https://en.wikipedia.org/wiki/Market_maker",
+      "title": "Market maker — Wikipedia",
+      "sections_used": ["Mechanics", "History"],
+      "access_date": "2026-06-01",
+      "notes": "Spread decomposition (order-processing + inventory + adverse-selection). Glosten-Milgrom 1985 citation. MM revenue formula."
+    },
+    {
+      "id": 4,
+      "label": "wikipedia-bid-ask-spread",
+      "url": "https://en.wikipedia.org/wiki/Bid%E2%80%93ask_spread",
+      "title": "Bid-ask spread — Wikipedia",
+      "sections_used": ["Liquidity", "Types of spreads — Realized spread"],
+      "access_date": "2026-06-01",
+      "notes": "Liquidity supplier/demander distinction. Realized spread formula. Limit order book definition."
+    },
+    {
+      "id": 5,
+      "label": "wikipedia-depth-of-market",
+      "url": "https://en.wikipedia.org/wiki/Depth_of_market",
+      "title": "Market depth (Depth of Market) — Wikipedia",
+      "sections_used": ["Introduction", "Factors influencing market depth"],
+      "access_date": "2026-06-01",
+      "notes": "DOM definition, tick size (US decimalization April 2001), depth factors: tick size, volatility, leverage, transparency."
+    },
+    {
+      "id": 6,
+      "label": "wikipedia-order-book",
+      "url": "https://en.wikipedia.org/wiki/Order_book",
+      "title": "Order book — Wikipedia",
+      "sections_used": ["In securities trading", "Crossed book"],
+      "access_date": "2026-06-01",
+      "notes": "Limit order book mechanics, price-time priority, matching engine, crossed book definition."
+    },
+    {
+      "id": 7,
+      "label": "wikipedia-adverse-selection",
+      "url": "https://en.wikipedia.org/wiki/Adverse_selection",
+      "title": "Adverse selection — Wikipedia",
+      "sections_used": ["Introduction", "Examples — Contract theory"],
+      "access_date": "2026-06-01",
+      "notes": "Definition: party exploiting undisclosed information. Akerlof lemons market. Informed trader trading against MM."
+    },
+    {
+      "id": 8,
+      "label": "wikipedia-iceberg-order",
+      "url": "https://en.wikipedia.org/wiki/Iceberg_order",
+      "title": "Iceberg order — Wikipedia (redirects to Dark Pool)",
+      "sections_used": ["Operation — Iceberg orders"],
+      "access_date": "2026-06-01",
+      "notes": "Iceberg orders: display quantity shown, remainder hidden. Back of queue after fill. Visible post-trade."
+    },
+    {
+      "id": 9,
+      "label": "wikipedia-scalping",
+      "url": "https://en.wikipedia.org/wiki/Scalping_(trading)",
+      "title": "Scalping (trading) — Wikipedia",
+      "sections_used": ["References"],
+      "access_date": "2026-06-01",
+      "notes": "Scalping definition: many small trades for small profits per trade. References Investopedia and The Balance for definition."
+    },
+    {
+      "id": 10,
+      "label": "figgie-howtoplay",
+      "url": "https://figgie.com/how-to-play.html",
+      "title": "Figgie — How to Play (Jane Street official)",
+      "sections_used": ["Getting Started", "Goal Suit", "Outline of a Round", "Payout", "Basic Strategy"],
+      "access_date": "2026-06-01",
+      "notes": "PRIMARY source for Figgie rules. Deck: 40 cards (8+10+10+12). Goal suit = same color as 12-card suit. Pot = $200. $10 bonus per goal-suit card. 4-minute trading window. Starting chips: $350."
+    },
+    {
+      "id": 11,
+      "label": "figgie-faqs",
+      "url": "https://figgie.com/faqs.html",
+      "title": "Figgie — FAQs (Jane Street official)",
+      "sections_used": ["FAQs"],
+      "access_date": "2026-06-01",
+      "notes": "Support email: figgie@janestreet.com. Can play with bots. Name origin: nickname for a stock Jane Street traded when game was invented (2013). Negative chip play allowed."
+    },
+    {
+      "id": 12,
+      "label": "wikipedia-market-microstructure",
+      "url": "https://en.wikipedia.org/wiki/Market_microstructure",
+      "title": "Market microstructure — Wikipedia",
+      "sections_used": ["Definition", "Issues"],
+      "access_date": "2026-06-01",
+      "notes": "O'Hara definition: study of process/outcomes of exchanging assets under explicit trading rules. NBER research group coverage: price discovery, liquidity, transaction costs."
+    }
+  ],
+  "unverified_items": [
+    {
+      "item": "Exact round structure per specific firm (Optiver, IMC, Jane Street, SIG, Akuna, DRW)",
+      "what_needed": "Primary sources: firm blog posts, confirmed interview reports, or official documentation",
+      "risk": "Firm practices change; specific formats [UNVERIFIED]"
+    },
+    {
+      "item": "Nash equilibrium price for Figgie cards",
+      "what_needed": "Academic paper or Jane Street published strategy guide",
+      "risk": "Optimal card pricing stated as ~$10-15 is intuition only, not derived from game-theoretic solution"
+    },
+    {
+      "item": "Kelly Criterion formula for continuous MM scenarios",
+      "what_needed": "Kelly (1956) Bell System Technical Journal, or Thorp (2006) extension",
+      "risk": "Qualitative statement only in this document"
+    },
+    {
+      "item": "Exact pip mean value for full standard deck",
+      "what_needed": "Enumerate: 4×(1+2+3+4+5+6+7+8+9+10+10+10+10) = 4×85 = 340; 340/52 ≈ 6.538. Computation appears correct but independent verification recommended.",
+      "risk": "Low — arithmetic only"
+    }
+  ]
+}

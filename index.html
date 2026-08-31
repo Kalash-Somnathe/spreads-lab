@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SPREADS LAB · The Crude Curve, Decoded</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head><body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+
+<header class="hero tall"><div class="wrap">
+  <div class="eyebrow reveal">Crude Oil · CL Calendar Spreads · A Quant Field Guide</div>
+  <h1 class="reveal">The crude curve,<br><em>decoded.</em> <b>Time</b> is<br>the only trade.</h1>
+  <p class="sub reveal">A calendar spread buys one delivery month and sells another — you stop betting on the <i>price</i> of oil and start betting on the <i>shape of time</i>. Lower vol, lower drawdown, mean-reverting. This lab dissects <b>421 exchange-quoted spreads</b> across 8 years of tick data — naming, gameplay, arbitrage, correlation, and a playable market-making game.</p>
+  <div class="statbar reveal">
+    <div class="cell"><div class="n" data-count="421">0</div><div class="l">Quoted spreads</div></div>
+    <div class="cell"><div class="n" data-count="15.6" data-suffix="M">0</div><div class="l">1-min bars</div></div>
+    <div class="cell"><div class="n" data-count="48">0</div><div class="l">Month-pair combos</div></div>
+    <div class="cell"><div class="n" data-count="8" data-suffix="yr">0</div><div class="l">2018 → 2026</div></div>
+  </div>
+  <div class="scrollcue">SCROLL ↓</div>
+</div></header>
+
+<section class="tight"><div class="wrap">
+  <div class="kicker reveal">The Lab — 7 rooms</div>
+  <h2 class="h-sec reveal">Start anywhere. It all connects.</h2>
+  <p class="lede reveal">Each room is a self-contained deep-dive with live charts on real data. New here? Walk it in order; hunting something specific? Jump straight in.</p>
+  <div class="grid3" style="margin-top:40px">
+    <a class="navcard reveal" href="anatomy.html"><div class="idx">01</div><h3>Anatomy & Naming</h3><p>What a spread <i>is</i>. Month codes F…Z, human names — Dec–Dec, Dec–Jun, Jun–Jul. Sign = the whole regime.</p><div class="go">Build a spread name →</div></a>
+    <a class="navcard reveal" href="curve.html"><div class="idx">02</div><h3>The Forward Curve</h3><p>Contango vs backwardation on a time-slider. Watch April-2020 collapse into super-contango. Carry, seasonality, the ladder of tenors.</p><div class="go">Drag through 8 years →</div></a>
+    <a class="navcard reveal" href="universe.html"><div class="idx">03</div><h3>The Universe</h3><p>All 421 real spreads as a living scatter. Tenor × volume × regime. The liquid 1-month core that holds 274M of the volume.</p><div class="go">Explore 421 spreads →</div></a>
+    <a class="navcard reveal" href="correlation.html"><div class="idx">04</div><h3>Correlation & Structure</h3><p>Why spreads move as a family. The 12×12 heatmap, the 3-factor curve (level / slope / curvature), and why a fly is a pure shape bet.</p><div class="go">See the family →</div></a>
+    <a class="navcard reveal" href="arbitrage.html"><div class="idx">05</div><h3>Arbitrage Playbook</h3><p>Box, butterfly, cash-and-carry. The no-arb math, the SPX repo market, the $57k blowup, the 2020 storage break. Payoff diagrams.</p><div class="go">Open the playbook →</div></a>
+    <a class="navcard reveal" href="ev-game.html"><div class="idx">06</div><h3>EV & The Market-Making Game</h3><p>The game quant firms run in interviews. Learn expected value, read the ladder/DOM, quote a two-way market, and don't get picked off. <span class="gold">Playable.</span></p><div class="go">Play the game →</div></a>
+    <a class="navcard reveal" href="ideas.html"><div class="idx">07</div><h3>Let's Cook</h3><p>Brainstormed, structurally-grounded strategy hypotheses — OU bands, seasonal overlays, curvature flies, the EIA-Wednesday catalyst.</p><div class="go">Cook some ideas →</div></a>
+    <div class="card reveal" style="background:linear-gradient(160deg,#16110a,#0e1211)"><div class="num gold">PROVENANCE</div><h3 style="font-size:21px">Real data, no assumptions</h3><p style="font-size:14px">Every stat traces to <span class="gold">spreads.db</span> (Databento CL spreads). Market mechanics cite primary sources in <span class="mono">/research</span>. Educational — not advice.</p></div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="gold mono">SPREADS·LAB</div>
+  <div class="footlinks"><a href="anatomy.html">Anatomy</a><a href="curve.html">Curve</a><a href="universe.html">Universe</a><a href="correlation.html">Correlation</a><a href="arbitrage.html">Arbitrage</a><a href="ev-game.html">EV Game</a><a href="ideas.html">Ideas</a></div>
+  <div>Data — <span class="dim" id="footData"></span></div>
+  <div class="tagwarn">⚠ Educational research artifact. Descriptive history, not investment advice or a live signal.</div>
+  <div class="dim" style="margin-top:10px">Separate track · independent of the Phase-0–2 backtest work.</div>
+</div></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body></html>

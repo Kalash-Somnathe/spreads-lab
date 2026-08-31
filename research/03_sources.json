@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "title": "Cointegration",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cointegration",
+    "type": "encyclopedia",
+    "reliability": "high",
+    "key_content": "Engle-Granger 2-step test, Johansen trace/max-eigenvalue test, I(1) processes, cointegrating vector definition",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 2,
+    "title": "Ornstein-Uhlenbeck Process",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process",
+    "type": "encyclopedia",
+    "reliability": "high",
+    "key_content": "SDE dXt = theta(mu - Xt)dt + sigma*dWt, stationary distribution N(mu, sigma^2/2theta), MLE parameter estimation formulas",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 3,
+    "title": "Crack Spread",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Crack_spread",
+    "type": "encyclopedia",
+    "reliability": "high",
+    "key_content": "3:2:1 crack spread structure (3 CL + 2 RBOB + 1 HO), CME 1994 crack spread contract launch, margin treatment as single trade",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 4,
+    "title": "Calendar Spread",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Calendar_spread",
+    "type": "encyclopedia",
+    "reliability": "medium",
+    "key_content": "Definition: simultaneous buy/sell same instrument different expiry months; contango/backwardation interaction; interest rate effect on spread width",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 5,
+    "title": "Statistical Arbitrage",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Statistical_arbitrage",
+    "type": "encyclopedia",
+    "reliability": "high",
+    "key_content": "Beta-neutral mean reversion, Morgan Stanley origins (Bamberger/Tartaglia), pairs trade cointegration OU framework, multi-factor approach",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 6,
+    "title": "Contango and Backwardation",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Contango",
+    "type": "encyclopedia",
+    "reliability": "high",
+    "key_content": "F(T2) > F(T1) contango definition, cost-of-carry relationship, Keynes/Hicks normal backwardation theory, storage arbitrage mechanism, ETF roll bleed",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 7,
+    "title": "Pairs Trade",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pairs_trade",
+    "type": "encyclopedia",
+    "reliability": "high",
+    "key_content": "Market-neutral convergence trading, cointegration-based entry/exit, hedge ratio, z-score bands, history at Morgan Stanley 1980s",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 8,
+    "title": "Kalman Filter",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kalman_filter",
+    "type": "encyclopedia",
+    "reliability": "high",
+    "key_content": "State-space model for dynamic hedge ratio: y_t = beta_t*x_t + e_t; beta_t = beta_{t-1} + eta_t; predict-update cycle; MMSE optimal estimate",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 9,
+    "title": "Crack Spread - Definition, Factors, How To Trade",
+    "source": "Corporate Finance Institute (CFI)",
+    "url": "https://corporatefinanceinstitute.com/resources/derivatives/crack-spread/",
+    "type": "education",
+    "reliability": "high",
+    "key_content": "1:1 single product crack, 3:2:1 standard ratio (2 barrels RBOB + 1 barrel HO per 3 barrels crude), 5:3:2 alternative ratio, seasonal demand factors, crack spread as market signal",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 10,
+    "title": "Pairs Trading for Beginners: Correlation, Cointegration, Examples, Strategy",
+    "source": "QuantInsti Blog",
+    "url": "https://blog.quantinsti.com/pairs-trading-basics/",
+    "type": "education",
+    "reliability": "medium-high",
+    "key_content": "Z-score formula (x - mean)/std, spread = log(a) - n*log(b), z > +threshold short A buy B, z < -threshold buy A short B, Johansen test reference, Avellaneda-Lee framework",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 11,
+    "title": "Crude Oil Futures Contract Specs",
+    "source": "CME Group",
+    "url": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.contractSpecs.html",
+    "type": "authoritative-exchange",
+    "reliability": "high",
+    "key_content": "WTI CL contract: 1,000 barrels/contract, minimum tick $0.01/bbl ($10), settlement at Cushing OK delivery, WTI-Brent spread product available",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 12,
+    "title": "Brent Crude Oil Quotes",
+    "source": "CME Group",
+    "url": "https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.html",
+    "type": "authoritative-exchange",
+    "reliability": "high",
+    "key_content": "Brent crude North Sea benchmark; CME NYMEX offers WTI-Brent spread as single product for margin efficiency",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 13,
+    "title": "Statistical Arbitrage in Polish Equities Market Using Deep Learning Techniques",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2512.02037",
+    "type": "academic-preprint",
+    "reliability": "high",
+    "key_content": "Adapts Avellaneda & Lee (2008) PCA+OU framework; PCA achieves ~20% cumulative return, Sharpe ~2.63 in 2017-2019; ETF approach more robust in 2020 COVID stress; LSTM promising",
+    "fetched": "2026-06-01",
+    "authors": "Adamczyk, M. & Dabrowski, M. (2025)",
+    "note": "Equity market application; methodology directly transferable to commodity calendar spreads"
+  },
+  {
+    "id": 14,
+    "title": "Principal Component Analysis",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Principal_component_analysis",
+    "type": "encyclopedia",
+    "reliability": "high",
+    "key_content": "Eigendecomposition of covariance matrix Sigma = V*Lambda*V^T, variance explained by top k PCs, application to multi-dimensional financial time series",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 15,
+    "title": "April 2020 Bachelier Model Announcement / Negative WTI",
+    "source": "Reddit r/FuturesTrading",
+    "url": "https://old.reddit.com/r/FuturesTrading/comments/g9415j/",
+    "type": "community",
+    "reliability": "medium",
+    "key_content": "April 21 2020 CLK20 settled at -$37.63; CME switched crude oil options pricing to Bachelier model; practical risk management lesson for calendar spread traders",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 16,
+    "title": "SPAN Margin for Futures Options",
+    "source": "Reddit r/FuturesTrading",
+    "url": "https://old.reddit.com/r/FuturesTrading/",
+    "type": "community",
+    "reliability": "medium",
+    "key_content": "SPAN calculates net portfolio risk including leg offsets; strangles/straddles 30-50% less margin vs equity Reg-T; Section 1256 tax treatment 60/40",
+    "fetched": "2026-06-01"
+  },
+  {
+    "id": 17,
+    "title": "Co-integration and Error Correction: Representation, Estimation, and Testing",
+    "source": "Econometrica",
+    "url": "https://doi.org/10.2307/1913236",
+    "type": "academic-journal",
+    "reliability": "primary",
+    "key_content": "Engle-Granger 2-step cointegration test; foundational paper; 1987",
+    "authors": "Engle, R.F. & Granger, C.W.J.",
+    "year": 1987,
+    "note": "Not directly fetched; cited from Wikipedia; foundational reference"
+  },
+  {
+    "id": 18,
+    "title": "Estimation and Hypothesis Testing of Cointegration Vectors in Gaussian Vector Autoregressive Models",
+    "source": "Econometrica",
+    "url": "https://doi.org/10.2307/2938278",
+    "type": "academic-journal",
+    "reliability": "primary",
+    "key_content": "Johansen trace and max-eigenvalue tests for cointegration rank; allows multiple cointegrating vectors; 1991",
+    "authors": "Johansen, S.",
+    "year": 1991,
+    "note": "Not directly fetched; cited from Wikipedia; foundational reference"
+  },
+  {
+    "id": 19,
+    "title": "Statistical Arbitrage in the U.S. Equities Market",
+    "source": "Mathematical Finance",
+    "url": "https://doi.org/10.1111/j.1467-9965.2009.00409.x",
+    "type": "academic-journal",
+    "reliability": "primary",
+    "key_content": "PCA-based factor model for stat arb; OU residual modeling; s-score (z-score of residual relative to OU stationary distribution); 2008",
+    "authors": "Avellaneda, M. & Lee, J.H.",
+    "year": 2008,
+    "note": "Not directly fetched; referenced in arXiv:2512.02037 and QuantInsti materials"
+  },
+  {
+    "id": 20,
+    "title": "Common Factors Affecting Bond Returns",
+    "source": "Journal of Fixed Income",
+    "url": "https://doi.org/10.3905/jfi.1991.692347",
+    "type": "academic-journal",
+    "reliability": "primary",
+    "key_content": "3-factor model for yield curve: PC1=level, PC2=slope, PC3=curvature; ~94% variance explained by 3 factors; foundational for all curve PCA work",
+    "authors": "Litterman, R. & Scheinkman, J.",
+    "year": 1991,
+    "note": "Not directly fetched; standard reference for curve factor model; applied analogously to commodity futures curves"
+  }
+]

@@ -1,0 +1,283 @@
+[
+  {
+    "id": 1,
+    "type": "exchange_primary",
+    "title": "WTI Crude Oil (CL) Futures Contract Specifications",
+    "url": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude_contract_specifications.html",
+    "source": "CME Group / NYMEX",
+    "accessed": "2026-06-01",
+    "key_data": ["Contract size: 1000 bbl", "Tick: $0.01/bbl = $10", "Settlement: physical delivery Cushing OK", "Monthly contracts up to 9 years"],
+    "verified": true
+  },
+  {
+    "id": 2,
+    "type": "exchange_primary",
+    "title": "Trading the Arb on CME Direct (PDF)",
+    "url": "https://www.cmegroup.com/markets/energy/files/trading-the-arb-on-cme-direct.pdf",
+    "source": "CME Group",
+    "accessed": "2026-06-01",
+    "key_data": ["Calendar spread native order entry", "Spread grid interface", "SPAN margin recognition"],
+    "verified": true
+  },
+  {
+    "id": 3,
+    "type": "government_primary",
+    "title": "What Drives Crude Oil Prices: Spot Prices",
+    "url": "https://www.eia.gov/finance/markets/crudeoil/spot_prices.php",
+    "source": "U.S. Energy Information Administration",
+    "accessed": "2026-06-01",
+    "key_data": ["WTI vs Brent pricing", "Supply disruption price transmission", "Inelasticity of supply and demand"],
+    "verified": true
+  },
+  {
+    "id": 4,
+    "type": "government_primary",
+    "title": "What Drives Crude Oil Prices: Balance (Inventories)",
+    "url": "https://www.eia.gov/finance/markets/balance.php",
+    "source": "U.S. Energy Information Administration",
+    "accessed": "2026-06-01",
+    "key_data": ["Petroleum inventories as balancing mechanism", "Seasonal inventory patterns", "Refinery maintenance periods", "5-year average comparison methodology"],
+    "verified": true
+  },
+  {
+    "id": 5,
+    "type": "government_primary",
+    "title": "EIA Weekly Petroleum Status Report Archive",
+    "url": "https://www.eia.gov/petroleum/weekly/",
+    "source": "U.S. Energy Information Administration",
+    "accessed": "2026-06-01",
+    "key_data": ["Released every Wednesday 10:30 AM ET", "Cushing Oklahoma stocks data", "Weekly inventory data 2002-2025"],
+    "verified": true
+  },
+  {
+    "id": 6,
+    "type": "encyclopedia",
+    "title": "Contango - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Contango",
+    "source": "Wikipedia",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "Contango definition: futures price above expected spot at maturity",
+      "Backwardation definition: futures price below spot",
+      "Keynes normal backwardation theory",
+      "2005-2006 floating storage trades ($10-20/bbl premium estimated)",
+      "2009 tanker storage: 1 in 12 largest tankers used for storage by Oct 2009",
+      "Cost of carry formula: warehousing + interest - lease income",
+      "Oil-storage trade reference: Regli & Adland 2019"
+    ],
+    "verified": true
+  },
+  {
+    "id": 7,
+    "type": "encyclopedia",
+    "title": "Oil-Storage Trade - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Oil-storage_trade",
+    "source": "Wikipedia",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "Oil storage trade began ~1990",
+      "Expanded 2007-2009 (Morgan Stanley, Goldman Sachs, Citicorp)",
+      "2015: Cushing capacity ~76 Mbbl working storage; all tanks leased through 2015 by March",
+      "CME launched oil-storage futures March 2015",
+      "2015 storage estimated at $0.50/bbl/month",
+      "Cushing delivery point for WTI"
+    ],
+    "verified": true
+  },
+  {
+    "id": 8,
+    "type": "encyclopedia",
+    "title": "Ornstein-Uhlenbeck Process - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process",
+    "source": "Wikipedia",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "SDE: dX_t = theta(mu - X_t)dt + sigma dW_t",
+      "Mean-reverting stochastic process",
+      "MLE estimation formulas for theta, mu, sigma",
+      "Half-life = ln(2)/theta",
+      "Discrete AR(1) analogue"
+    ],
+    "verified": true
+  },
+  {
+    "id": 9,
+    "type": "practitioner_blog",
+    "title": "Pairs Trading for Beginners: Correlation, Cointegration, Examples, and Strategy Steps",
+    "url": "https://blog.quantinsti.com/pairs-trading-basics/",
+    "source": "QuantInsti",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "Cointegration test methodology",
+      "ADF test for spread stationarity",
+      "Z-score formula: z = (x - mean) / stdev",
+      "Rolling mean and stdev for z-score computation",
+      "Hedge ratio definition: n in spread = log(a) - n*log(b)"
+    ],
+    "verified": true
+  },
+  {
+    "id": 10,
+    "type": "practitioner_blog",
+    "title": "Kalman Filter Python: Tutorial and Strategies",
+    "url": "https://blog.quantinsti.com/kalman-filter/",
+    "source": "QuantInsti",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "Kalman filter for dynamic hedge ratio estimation",
+      "State-space model formulation",
+      "Pairs trading with Kalman: y_t = beta_t * x_t + epsilon_t",
+      "Kalman gain equation",
+      "Applications: pairs trading, volatility estimation, market impact modelling"
+    ],
+    "verified": true
+  },
+  {
+    "id": 11,
+    "type": "practitioner_blog",
+    "title": "Statistical Arbitrage: Strategies, Risks, and How It Works",
+    "url": "https://blog.quantinsti.com/statistical-arbitrage/",
+    "source": "QuantInsti",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "Origins in 1980s Morgan Stanley",
+      "Medium-frequency strategy: hours to days",
+      "Statistical arbitrage differs from HFT",
+      "Types: pairs trading, basket trading, delta-neutral"
+    ],
+    "verified": true
+  },
+  {
+    "id": 12,
+    "type": "practitioner_blog",
+    "title": "Crack Spread - Definitions, Factors, How To Trade",
+    "url": "https://corporatefinanceinstitute.com/resources/commodities/crack-spread/",
+    "source": "Corporate Finance Institute",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "Summer driving season increases gasoline/diesel demand",
+      "Winter increases distillate demand",
+      "Refinery turnaround affects crack spreads",
+      "Geopolitical instability narrows crack spread initially"
+    ],
+    "verified": true
+  },
+  {
+    "id": 13,
+    "type": "community_forum",
+    "title": "Reddit r/FuturesTrading - CL/MCL and April 2020 Negative WTI Post",
+    "url": "https://old.reddit.com/r/FuturesTrading/comments/g9415j/the_bachelier_options_pricing_model_rises_from/",
+    "source": "Reddit r/FuturesTrading (ProfEpsilon)",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "April 21 2020: CL May futures settled at -$37.63/bbl",
+      "CME adopted Bachelier options pricing model for negative prices",
+      "CME advisory Chadv20-171"
+    ],
+    "verified": true
+  },
+  {
+    "id": 14,
+    "type": "community_forum",
+    "title": "Reddit r/FuturesTrading - MCL $200/day realistic discussion",
+    "url": "https://old.reddit.com/r/FuturesTrading/comments/1oy2i2v/is_making_200day_realistic_trading_mcl_futures/",
+    "source": "Reddit r/FuturesTrading",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "$200/day target on MCL with $50k account",
+      "10 MCL contracts as CL equivalent",
+      "Slippage and spread friction key concerns"
+    ],
+    "verified": true
+  },
+  {
+    "id": 15,
+    "type": "community_forum",
+    "title": "Reddit r/FuturesTrading / r/algotrading - SPAN margin and diversification",
+    "url": "https://old.reddit.com/r/FuturesTrading/",
+    "source": "Reddit r/FuturesTrading",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "SPAN margin 30-50% lower than Reg-T for spreads/strangles",
+      "Futures decorrelation across asset classes",
+      "USO in long-term downtrend due to contango; suggested selling ATM/ITM calls"
+    ],
+    "verified": false,
+    "unverified_note": "Specific margin numbers are poster claims; verify against current broker SPAN tables"
+  },
+  {
+    "id": 16,
+    "type": "academic_paper",
+    "title": "The Theory of Price of Storage",
+    "url": "JSTOR - American Economic Review 39(6): 1254-1262",
+    "source": "Working, Holbrook (1949)",
+    "accessed": "not fetched - standard citation",
+    "key_data": [
+      "Foundational theory of storage",
+      "Relationship between inventory level and futures-spot price differential",
+      "Convenience yield concept"
+    ],
+    "verified": false,
+    "unverified_note": "Classic paper - widely cited in commodity literature; unable to fetch full text"
+  },
+  {
+    "id": 17,
+    "type": "academic_paper",
+    "title": "Crude oil contango arbitrage and the floating storage decision",
+    "url": "https://www.sciencedirect.com/science/article/pii/S1366554518304885",
+    "source": "Regli, F. & Adland, R. (2019) - Transportation Research Part E, 122: 100-118",
+    "doi": "10.1016/j.tre.2018.11.007",
+    "accessed": "2026-06-01 - cited via Wikipedia Contango article",
+    "key_data": [
+      "Empirical analysis of floating storage decisions",
+      "Contango arbitrage conditions for profitable floating storage",
+      "VLCC/ULCC rates vs. spread profitability"
+    ],
+    "verified": false,
+    "unverified_note": "Cited in Wikipedia Contango article; full text behind paywall - unable to verify specific numbers"
+  },
+  {
+    "id": 18,
+    "type": "academic_paper",
+    "title": "Maximum Likelihood Estimation of Discretely Sampled Diffusions",
+    "url": "Econometrica 70(1): 223-262",
+    "source": "Ait-Sahalia, Y. (2002)",
+    "accessed": "2026-06-01 - cited via Wikipedia OU process article",
+    "key_data": [
+      "MLE framework for OU/diffusion process parameters",
+      "Asymptotic normality of estimators",
+      "Basis for half-life computation from discrete data"
+    ],
+    "verified": false,
+    "unverified_note": "Classic paper; cited via Wikipedia; full text not fetched"
+  },
+  {
+    "id": 19,
+    "type": "academic_paper",
+    "title": "The Stochastic Behavior of Commodity Prices: Implications for Valuation and Hedging",
+    "url": "Journal of Finance 52(3): 923-973",
+    "source": "Schwartz, Eduardo S. (1997)",
+    "accessed": "not fetched - standard citation",
+    "key_data": [
+      "Two-factor commodity price model (spot + convenience yield)",
+      "Convenience yield mean-reverting process",
+      "Foundation for modern energy curve models"
+    ],
+    "verified": false,
+    "unverified_note": "Standard academic citation; full text behind paywall"
+  },
+  {
+    "id": 20,
+    "type": "government_primary",
+    "title": "EIA Weekly Petroleum Status Report - Cushing Oklahoma Stocks",
+    "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_YCUOK_w.htm",
+    "source": "U.S. Energy Information Administration",
+    "accessed": "2026-06-01",
+    "key_data": [
+      "Cushing Oklahoma working storage capacity",
+      "Weekly inventory data",
+      "Primary driver of M1-M2 spread direction"
+    ],
+    "verified": true
+  }
+]

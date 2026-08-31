@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EV & The Market-Making Game · Spreads Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head><body class="no-js"><script>document.body.classList.remove('no-js')</script>
+
+<header class="hero" style="min-height:78vh"><div class="wrap">
+  <div class="eyebrow reveal">06 — Expected Value · Market-Making · The Ladder</div>
+  <h1 class="reveal" style="font-size:clamp(40px,7vw,96px)">The game they make<br>you play <em>before</em><br>they hire you.</h1>
+  <p class="sub reveal">Optiver, IMC, Jane Street, SIG, Akuna, DRW — they all run a version of the same interview: <i>"Make a market on this."</i> You compute an <b>expected value</b>, quote a two-way <b>bid/ask</b>, and trade against someone who might know more than you. Win by capturing the spread without getting picked off. Learn the math, read the ladder, then play it below.</p>
+  <div class="scrollcue">SCROLL ↓</div>
+</div></header>
+
+<!-- EV TEACHING -->
+<section style="background:var(--bg2)"><div class="wrap">
+  <div class="kicker reveal">Foundations</div>
+  <h2 class="h-sec reveal">Expected value is the whole job.</h2>
+  <p class="lede reveal">Every quote, every trade, every spread you've seen in this lab reduces to one idea: the probability-weighted average outcome. <span class="mono">E[X] = Σ pᵢ·xᵢ</span>. If you can price the EV faster and tighter than the other side, you win over enough repetitions.</p>
+
+  <div class="grid2" style="margin-top:36px;grid-template-columns:1fr 1fr">
+    <div class="panel glow reveal" id="evRoller">
+      <h3 style="font-size:22px;margin-bottom:6px">Roll a die → watch EV emerge</h3>
+      <p class="dim" style="font-size:14px">One fair die: E[X] = (1+2+3+4+5+6)/6 = <span class="gold">3.5</span>, Var = 35/12 ≈ 2.92. Roll enough and the empirical mean converges to 3.5 — the Law of Large Numbers, the bedrock under every edge.</p>
+      <div class="reveal-dice" id="evDice"></div>
+      <div class="pnl-grid" style="grid-template-columns:repeat(3,1fr);margin-top:8px">
+        <div class="pc"><div class="v gold" id="evMean">—</div><div class="k">empirical mean</div></div>
+        <div class="pc"><div class="v" id="evN">0</div><div class="k">rolls</div></div>
+        <div class="pc"><div class="v" id="evErr">—</div><div class="k">|mean − 3.5|</div></div>
+      </div>
+      <div class="ev-track"><div id="evBar" style="width:0%"></div></div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn sm" id="evRoll">Roll ×10</button>
+        <button class="btn sm ghost" id="evRoll1">Roll ×1</button>
+        <button class="btn sm ghost" id="evReset">Reset</button>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <h3 style="font-size:22px">Five worked EVs</h3>
+      <div class="term"><b>One die</b> <span>E = 3.5, Var = 35/12 ≈ 2.92, SD ≈ 1.71</span></div>
+      <div class="term"><b>Two dice (sum)</b> <span>E = 7, SD ≈ 2.41 — the canonical "make a market on the sum"</span></div>
+      <div class="term"><b>Biased coin</b> <span>Win $10 @ 40%, lose $4 @ 60% → EV = 0.4·10 − 0.6·4 = <span class="gold">+$1.60</span></span></div>
+      <div class="term"><b>Card pip draw</b> <span>Mean pip ≈ 340/52 ≈ 6.54 (A=1…K=13 across 4 suits)</span></div>
+      <div class="term"><b>Quote-as-EV</b> <span>Quote 6.5 / 7.5 on a true-7 instrument → mid = EV, half-spread <span class="gold">0.5 = your edge per uninformed trade</span></span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- LADDER -->
+<section><div class="wrap">
+  <div class="kicker reveal">Read the tape</div>
+  <h2 class="h-sec reveal">The ladder (DOM) — where quotes live.</h2>
+  <p class="lede reveal">A price ladder, or <b>Depth of Market</b>, is the vertical map every futures trader stares at: prices stacked top to bottom, resting <span class="teal">bids</span> on one side, <span class="crim">asks</span> on the other, size at each level. Your two-way quote is just two rows on this ladder. Learn the vocabulary — it's the language of the game.</p>
+  <div class="grid2" style="margin-top:34px;grid-template-columns:.8fr 1.2fr">
+    <div class="panel reveal">
+      <div class="mono dim" style="font-size:11px;letter-spacing:.2em;margin-bottom:10px">A LIVE LADDER (illustrative)</div>
+      <div class="ladder">
+        <div class="lhead"><div>BID</div><div>PRICE</div><div>ASK</div></div>
+        <div class="lrow"><div class="depthbar ask" style="width:18%"></div><div></div><div class="px">72.10</div><div class="asksz">42</div></div>
+        <div class="lrow inside"><div class="depthbar ask" style="width:30%"></div><div></div><div class="px">72.09</div><div class="asksz">71</div></div>
+        <div class="lrow inside lastrow"><div></div><div class="dim">last</div><div class="px">72.08</div><div></div></div>
+        <div class="lrow inside"><div class="depthbar bid" style="width:34%"></div><div class="bidsz">88</div><div class="px">72.07</div><div></div></div>
+        <div class="lrow"><div class="depthbar bid" style="width:20%"></div><div class="bidsz">51</div><div class="px">72.06</div><div></div></div>
+      </div>
+      <p class="dim" style="font-size:13px;margin-top:12px">Inside market = <span class="gold">72.07 bid / 72.09 ask</span>, spread = 0.02, mid = 72.08.</p>
+    </div>
+    <div class="panel reveal">
+      <h3 style="font-size:22px">13 terms that matter</h3>
+      <div style="columns:2;column-gap:26px">
+      <div class="term"><b>Bid / Ask</b> <span>best buy / best sell price</span></div>
+      <div class="term"><b>Inside market / Top of book</b> <span>the best bid & ask</span></div>
+      <div class="term"><b>Spread</b> <span>ask − bid; the MM's raw edge</span></div>
+      <div class="term"><b>Mid</b> <span>(bid+ask)/2; proxy for fair value</span></div>
+      <div class="term"><b>Depth / Size</b> <span>quantity resting at a level</span></div>
+      <div class="term"><b>Lifting the offer</b> <span>buying the ask (aggressive)</span></div>
+      <div class="term"><b>Hitting the bid</b> <span>selling the bid (aggressive)</span></div>
+      <div class="term"><b>Last</b> <span>most recent traded price</span></div>
+      <div class="term"><b>Queue position</b> <span>your place in line at a price</span></div>
+      <div class="term"><b>Iceberg</b> <span>hidden size; only a sliver shows</span></div>
+      <div class="term"><b>Skew</b> <span>shifting quotes to manage inventory</span></div>
+      <div class="term"><b>Scalping the ladder</b> <span>capturing the spread repeatedly</span></div>
+      <div class="term"><b>Adverse selection</b> <span>getting filled by someone who knows more</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- THE GAME -->
+<section style="background:var(--bg2)"><div class="wrap">
+  <div class="kicker reveal">Play it</div>
+  <h2 class="h-sec reveal">Make a market. Don't get picked off.</h2>
+  <p class="lede reveal">Each round you make a market on the <b>sum of N hidden dice</b>. Quote a bid/ask on the ladder. <span class="teal">Uninformed (noise) flow</span> trades at your quote and pays you the half-spread. <span class="crim">Informed flow</span> only trades when your price is wrong — and picks you off. Reveal dice to sharpen your EV, re-quote, then settle at the true value. 5 rounds. Start: 350 chips. Beat 500.</p>
+
+  <div class="callout reveal" style="margin-top:24px">
+    <b class="gold">How to win:</b> <span class="dim">Center your market on the EV (shown live). Keep the spread tight enough that noise flow fills you for profit, but wide enough that small mis-pricing doesn't invite the informed bot. Reveal dice before quoting when unsure — information narrows your risk.</span>
+  </div>
+
+  <div class="game-shell reveal" style="margin-top:28px">
+    <!-- left: ladder -->
+    <div>
+      <div class="mono dim" style="font-size:11px;letter-spacing:.2em;margin-bottom:8px">YOUR MARKET ON THE LADDER · EV <span class="gold" id="mmEV">—</span></div>
+      <div class="ladder" id="mmLadder"></div>
+    </div>
+    <!-- right: controls -->
+    <div class="gamecard">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div id="mmInstrument" class="mono" style="font-size:14px">—</div>
+        <div class="field" style="display:flex;align-items:center;gap:8px"><label class="mono dim" style="font-size:10px;letter-spacing:.15em">DIFFICULTY</label>
+          <select id="mmDiff"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="expert">Expert</option></select></div>
+      </div>
+      <div class="reveal-dice" id="mmDice"></div>
+      <div class="quote-row">
+        <div class="field"><label>Your bid</label><input type="number" id="mmBid" step="1"></div>
+        <div class="field"><label>Your ask</label><input type="number" id="mmAsk" step="1"></div>
+        <button class="btn" id="mmQuoteBtn">Send quote ▸</button>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn sm ghost" id="mmRevealBtn">👁 Reveal a die</button>
+        <button class="btn sm ghost" id="mmSettleBtn">Settle round ▪</button>
+        <button class="btn sm" id="mmNextBtn" style="display:none">Next round ↻</button>
+      </div>
+      <div class="pnl-grid" style="margin-top:16px">
+        <div class="pc"><div class="v" id="pnlChips">350</div><div class="k">chips</div></div>
+        <div class="pc"><div class="v" id="pnlRound">0 / 5</div><div class="k">round</div></div>
+        <div class="pc"><div class="v" id="pnlPos">0</div><div class="k">position</div></div>
+        <div class="pc"><div class="v" id="pnlOpen">0.00</div><div class="k">open P&L</div></div>
+      </div>
+      <div id="mmGrade" class="card" style="display:none;margin-top:16px"></div>
+      <div class="mono dim" style="font-size:11px;letter-spacing:.2em;margin:16px 0 6px">TRADE LOG</div>
+      <div class="log" id="mmLog"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- FIGGIE + ECONOMICS -->
+<section><div class="wrap">
+  <div class="grid2">
+    <div class="panel reveal">
+      <div class="num teal mono" style="letter-spacing:.2em">JANE STREET · FIGGIE</div>
+      <h3 style="font-size:26px;margin:8px 0 12px">The card game that teaches this for real</h3>
+      <p class="dim" style="font-size:15px">Figgie is a 40-card, 4-suit game (8 / 10 / 10 / 12 cards). One suit is the hidden <b>goal suit</b> — always the same colour as the 12-card suit, and itself an 8 or 10. Players ante into a <b>$200 pot</b>, then trade cards open-outcry for ~4 minutes, inferring the goal suit from the flow. Holders of the goal suit earn <b>$10/card</b>; the majority holder takes the rest of the pot. It's market-making, Bayesian inference, and adverse selection compressed into a card game.</p>
+      <p class="src" style="margin-top:10px">Rules: figgie.com · <span class="dim">[05]</span></p>
+    </div>
+    <div class="panel reveal">
+      <div class="num gold mono" style="letter-spacing:.2em">GLOSTEN–MILGROM 1985</div>
+      <h3 style="font-size:26px;margin:8px 0 12px">Why the spread exists at all</h3>
+      <p class="dim" style="font-size:15px">A market maker's bid-ask spread decomposes into three costs:</p>
+      <div class="formula" style="margin-top:12px">spread = order-processing<br>&nbsp;&nbsp;&nbsp;&nbsp;+ inventory risk<br>&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="crim">adverse selection</span></div>
+      <p class="dim" style="font-size:14px;margin-top:12px">The third term is the killer: every counterparty might be informed. The MM widens to survive informed flow and earns back the spread from uninformed flow — exactly the tension you just played. Skew your quotes to offload inventory; widen when uncertain.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="gold mono">SPREADS·LAB</div>
+  <div class="footlinks"><a href="arbitrage.html">← Arbitrage</a><a href="ideas.html">Ideas →</a></div>
+  <div>Game spec &amp; sources — <span class="dim">research/05_ev_market_making_game.md</span></div>
+  <div class="tagwarn">⚠ Educational simulation. Simplified counterparty model for teaching EV &amp; market-making intuition — not a market simulator for real trading.</div>
+</div></footer>
+
+<script src="assets/data.js"></script><script src="assets/site.js"></script><script src="assets/charts.js"></script><script src="assets/game.js"></script>
+<script>window.SL_INIT=function(){initEVTeach();initMMGame();}</script>
+</body></html>

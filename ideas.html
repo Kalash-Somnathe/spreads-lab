@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Let's Cook · Spreads Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head><body class="no-js"><script>document.body.classList.remove('no-js')</script>
+
+<section style="padding-top:120px"><div class="wrap">
+  <div class="kicker reveal">07 — Let's Cook</div>
+  <h2 class="h-sec reveal">Where the edge plausibly lives.</h2>
+  <p class="lede reveal">Brainstormed candidates — each grounded in a <i>structural</i> reason, not a backtest curve-fit. Low turnover by design (the project's hard drawdown constraint). These are hypotheses to test, not signals to trade.</p>
+  <div class="grid2" style="margin-top:36px" id="ideaGrid"></div>
+
+  <div class="panel reveal" style="margin-top:30px">
+    <h3 style="font-size:22px">The discipline that ties them together</h3>
+    <p class="dim" style="font-size:15px;max-width:780px">Every idea here pairs a <b>structural driver</b> (carry, storage, seasonality, curve factor, scheduled catalyst) with a <b>risk overlay</b> (the carry floor, inventory regime, hard stops). Spreads reward patience: multi-day holds, tight-but-honest sizing from the OU half-life, and humility about the days the model has no signal — April 2020 is the permanent reminder that a "−2σ" can keep going.</p>
+  </div>
+  <p class="big-quote reveal gold" style="margin-top:44px">"Edge is structure you can name. Everything else is a curve fit waiting to fail."</p>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="gold mono">SPREADS·LAB</div>
+  <div class="footlinks"><a href="ev-game.html">← EV Game</a><a href="index.html">Home →</a></div>
+  <div>Data — <span class="dim" id="footData"></span></div>
+  <div class="tagwarn">⚠ Educational research artifact. Hypotheses to test — not investment advice or live signals.</div>
+</div></footer>
+
+<script src="assets/data.js"></script><script src="assets/site.js"></script><script src="assets/charts.js"></script>
+<script>window.SL_INIT=function(){renderIdeas('#ideaGrid',[
+ {n:'IDEA · 01',t:'OU z-score band on the 1-mo core',d:'Fit an Ornstein-Uhlenbeck process to the most liquid 1-month spreads (274M vol). Trade only when half-life t½=ln2/θ is under ~10 days. Enter ±1.8–2.0σ, exit ±0.3σ, hard stop ±3.5σ. Carry pays you to wait.',k:'mean-reversion'},
+ {n:'IDEA · 02',t:'Seasonal calendar overlay',d:'Aug/Sep front-month spreads run structurally wider than May. Bias the z-score thresholds by calendar month — fade harder against, lighter with, the documented seasonal tilt.',k:'seasonality'},
+ {n:'IDEA · 03',t:'Curvature fly (+1/−2/+1)',d:'A near-pure PC3 (curvature) bet: when adjacent ρ≈0.88 but the belly dislocates, the fly nets ~0 level/slope. ~90% less SPAN margin than an outright — the cheapest shape bet on the board.',k:'butterfly'},
+ {n:'IDEA · 04',t:'Storage-aware carry filter',d:'Only fade contango while |spread| sits inside the cost-of-carry floor AND EIA Cushing utilization is comfortable. Near capacity (Apr-2020), OU models had no signal — it was a physical squeeze. Stand aside or flip to carry.',k:'risk-overlay'},
+ {n:'IDEA · 05',t:'Kalman dynamic hedge ratio',d:'Static OLS hedge ratios drift during regime changes. A Kalman filter re-estimates the leg ratio each bar — outperforms fixed ratios exactly when the curve reshapes, which is when spreads pay.',k:'stat-arb'},
+ {n:'IDEA · 06',t:'3:2:1 crack-spread cousin',d:'The canonical inter-commodity spread (long 3 CL, short 2 RBOB, short 1 HO) proxies refining margin with strong summer/winter seasonality. CME margins it as one trade. A FinTwit-posted variant (@PalmerSadlowski): short HO when the 5-day crack Z-score hits ~1.87, confirmed by RSI divergence — directly implementable to test.',k:'inter-commodity'},
+ {n:'IDEA · 07',t:'EIA Wednesday 10:30 catalyst',d:'The weekly EIA report is the highest signal-to-noise window: the M1–M2 spread moves $0.10–0.40/bbl in the first 60s, and the Cushing sub-inventory line is the most spread-sensitive input. Two modes: ride the initial regime shift, or fade the over-reaction.',k:'event-driven'},
+ {n:'IDEA · 08',t:'Box-rate financing watch',d:'Not alpha — capital efficiency. SPX/ES European box spreads imply a borrow/lend rate (SOFR+20–31bps). Worth tracking as a low-risk cash-management overlay for idle margin, distinct from the spread alpha itself.',k:'financing'},
+]);}</script>
+</body></html>

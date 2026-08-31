@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SPREADS LAB · The Crude Curve, Decoded</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c0b; --bg2:#0e1211; --panel:#111614; --panel2:#161d1a;
+  --ink:#ece6d6; --ink-dim:#9aa39b; --line:#23302b;
+  --gold:#e8a838; --gold-soft:#f1c66b; --teal:#3bb8a4; --teal-soft:#74d8c8;
+  --crimson:#d6453d; --blue:#5b8dd6;
+  --back:#e8a838;  /* backwardation */ --cont:#3bb8a4; /* contango */
+  --mono:'JetBrains Mono',monospace; --serif:'Fraunces',Georgia,serif; --sans:'Hanken Grotesk',sans-serif;
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-weight:300; line-height:1.6; overflow-x:hidden;
+  background-image:radial-gradient(120% 80% at 80% -10%, #14201c 0%, transparent 55%),
+                   radial-gradient(90% 60% at 0% 100%, #131a17 0%, transparent 50%);
+  background-attachment:fixed;
+}
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+.mono{font-family:var(--mono)}
+a{color:var(--gold-soft);text-decoration:none}
+.dim{color:var(--ink-dim)}
+.gold{color:var(--gold)} .teal{color:var(--teal)} .crim{color:var(--crimson)}
+
+/* ---- top nav ---- */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;backdrop-filter:blur(10px);
+  background:rgba(10,12,11,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav .brand{font-family:var(--mono);font-weight:700;letter-spacing:.18em;font-size:13px;color:var(--gold)}
+nav .links{display:flex;gap:22px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+nav .links a{color:var(--ink-dim);transition:color .2s}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:820px){nav .links{display:none}}
+
+/* ---- hero ---- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:56px}
+.hero .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--teal);margin-bottom:26px}
+.hero h1{font-size:clamp(48px,9vw,128px);font-weight:300;font-optical-sizing:auto}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero h1 b{font-weight:800}
+.hero .sub{max-width:620px;margin-top:28px;font-size:clamp(16px,2vw,21px);color:var(--ink-dim)}
+.hero .scrollcue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--ink-dim);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.statbar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:54px;background:var(--line);border:1px solid var(--line)}
+.statbar .cell{background:var(--bg);padding:22px 20px}
+.statbar .n{font-family:var(--mono);font-weight:700;font-size:clamp(24px,3.4vw,40px);color:var(--ink)}
+.statbar .l{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);margin-top:8px}
+@media(max-width:720px){.statbar{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- sections ---- */
+section{padding:108px 0;position:relative}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--teal);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:36px;height:1px;background:var(--teal)}
+.h-sec{font-size:clamp(30px,5vw,58px);font-weight:300;max-width:14ch}
+.lede{max-width:660px;margin-top:22px;font-size:18px;color:var(--ink-dim)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* spread name builder */
+.builder{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.builder .field{display:flex;flex-direction:column;gap:8px}
+.builder label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+.builder select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-family:var(--mono);font-size:15px}
+.ticket{flex:1;min-width:260px;background:#0c100e;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:20px 22px}
+.ticket .sym{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--gold)}
+.ticket .nm{font-family:var(--serif);font-size:22px;margin-top:4px}
+.ticket .meta{font-family:var(--mono);font-size:12px;color:var(--ink-dim);margin-top:12px;line-height:1.9}
+.chip{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--line);margin-right:6px}
+.chip.b{color:var(--back);border-color:rgba(232,168,56,.4)} .chip.c{color:var(--cont);border-color:rgba(59,184,164,.4)}
+
+/* curve scrubber */
+.scrub{display:flex;align-items:center;gap:18px;margin:18px 0 6px}
+.scrub input[type=range]{flex:1;accent-color:var(--gold)}
+.scrub .date{font-family:var(--mono);font-size:18px;color:var(--gold);min-width:120px}
+.legend{display:flex;gap:20px;font-family:var(--mono);font-size:12px;color:var(--ink-dim);flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:middle}
+
+/* universe scatter controls */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:8px 16px;border:1px solid var(--line);background:transparent;color:var(--ink-dim);border-radius:30px;cursor:pointer;transition:.2s}
+.filters button.on{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.filters button:hover{color:var(--ink)}
+
+/* heatmap */
+.heat{display:grid;gap:2px}
+.heat .cellh{aspect-ratio:1;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;cursor:default;transition:transform .1s}
+.heat .cellh:hover{transform:scale(1.12);z-index:2;outline:1px solid var(--ink)}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--ink-dim);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;user-select:none}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:var(--panel2)}
+
+/* tooltip */
+#tip{position:fixed;pointer-events:none;z-index:1000;background:#0b0f0d;border:1px solid var(--gold);border-radius:8px;padding:10px 13px;font-family:var(--mono);font-size:12px;opacity:0;transition:opacity .12s;max-width:260px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative;overflow:hidden}
+.card .num{font-family:var(--mono);font-size:13px;color:var(--teal);letter-spacing:.2em}
+.card h3{font-size:25px;margin:10px 0 12px}
+.card p{color:var(--ink-dim);font-size:15px}
+.card .formula{font-family:var(--mono);font-size:13px;color:var(--gold-soft);background:#0c100e;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:14px;overflow-x:auto}
+
+.payoff svg{width:100%;height:auto;display:block}
+.foot{padding:70px 0 90px;border-top:1px solid var(--line);color:var(--ink-dim);font-family:var(--mono);font-size:12px;line-height:2}
+.tagwarn{color:var(--crimson)}
+.big-quote{font-family:var(--serif);font-size:clamp(24px,3.6vw,40px);font-weight:300;font-style:italic;max-width:18ch;line-height:1.18}
+mark{background:rgba(232,168,56,.16);color:var(--gold-soft);padding:0 4px;border-radius:3px}
+.src{font-family:var(--mono);font-size:11px;color:var(--ink-dim)}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<nav><div class="wrap">
+  <div class="brand">◷ SPREADS·LAB</div>
+  <div class="links">
+    <a href="#anatomy">Anatomy</a><a href="#curve">The Curve</a>
+    <a href="#universe">Universe</a><a href="#corr">Correlation</a>
+    <a href="#arb">Arbitrage</a><a href="#cook">Ideas</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow reveal">Crude Oil · CL Calendar Spreads · A Quant Field Guide</div>
+  <h1 class="reveal">The crude curve,<br><em>decoded.</em> <b>Time</b> is<br>the only trade.</h1>
+  <p class="sub reveal">A calendar spread buys one delivery month and sells another — you stop betting on the <i>price</i> of oil and start betting on the <i>shape of time</i>. Lower vol, lower drawdown, mean-reverting. This lab dissects <b>421 exchange-quoted spreads</b> across 8 years of tick data — how they're built, why they move together, and where the arbitrage hides.</p>
+  <div class="statbar reveal">
+    <div class="cell"><div class="n" data-count="421">0</div><div class="l">Quoted spreads</div></div>
+    <div class="cell"><div class="n" data-count="15.6" data-suffix="M">0</div><div class="l">1-min bars</div></div>
+    <div class="cell"><div class="n" data-count="48">0</div><div class="l">Month-pair combos</div></div>
+    <div class="cell"><div class="n" data-count="8" data-suffix="yr">0</div><div class="l">2018 → 2026</div></div>
+  </div>
+  <div class="scrollcue">SCROLL ↓</div>
+</div></header>
+
+<!-- ANATOMY -->
+<section id="anatomy"><div class="wrap">
+  <div class="kicker reveal">01 — Anatomy & Naming</div>
+  <h2 class="h-sec reveal">A spread is a verb spelled in two months.</h2>
+  <p class="lede reveal">Each contract is named <span class="mono">CL</span> + <span class="mono">month-code</span> + <span class="mono">year</span>. The exchange quotes the <i>difference</i> as one instrument. We read them in plain English — front month first.</p>
+
+  <div class="grid2" style="margin-top:40px">
+    <div class="panel reveal">
+      <div class="mono dim" style="font-size:11px;letter-spacing:.2em;margin-bottom:16px">MONTH CODES · F G H J K M N Q U V X Z</div>
+      <div class="builder">
+        <div class="field"><label>Front leg (buy)</label><select id="bFront"></select></div>
+        <div class="field"><label>Back leg (sell)</label><select id="bBack"></select></div>
+        <div class="field"><label>Year</label><select id="bYear"></select></div>
+      </div>
+      <div class="ticket" style="margin-top:22px">
+        <div class="sym" id="bSym">CLZ5–CLZ6</div>
+        <div class="nm" id="bName">Dec25 – Dec26</div>
+        <div class="meta" id="bMeta"></div>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <h3 style="font-size:24px;margin-bottom:14px">The two readings of one number</h3>
+      <p class="dim" style="font-size:15px">The spread = <span class="mono">front − back</span>. Its <b>sign</b> is the entire market regime in one tick:</p>
+      <div style="margin-top:18px;display:flex;flex-direction:column;gap:14px">
+        <div style="border-left:3px solid var(--back);padding:10px 16px;background:#0c100e">
+          <div class="mono gold" style="font-size:15px">SPREAD &gt; 0 · BACKWARDATION</div>
+          <div class="dim" style="font-size:14px">Front richer than back. Tight supply, scarcity premium, inventories draining. The curve slopes <b>down</b> in time. Bullish for holders — you earn positive <mark>roll yield</mark>.</div>
+        </div>
+        <div style="border-left:3px solid var(--cont);padding:10px 16px;background:#0c100e">
+          <div class="mono teal" style="font-size:15px">SPREAD &lt; 0 · CONTANGO</div>
+          <div class="dim" style="font-size:14px">Back richer than front. Glut, storage filling, weak demand. The curve slopes <b>up</b>. Holding costs you roll yield — this is what bleeds passive ETFs like USO <mark>~10–15%/yr</mark> and is exactly what a calendar trader harvests.</div>
+        </div>
+      </div>
+      <div class="mono dim" style="margin-top:18px;font-size:12px">Naming examples → <span class="gold">Dec–Dec</span> (12-mo, the classic "red"), <span class="gold">Dec–Jun</span> (6-mo), <span class="gold">Jun–Jul</span> (1-mo, most liquid).</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- THE CURVE -->
+<section id="curve" style="background:var(--bg2)"><div class="wrap">
+  <div class="kicker reveal">02 — The Forward Curve, In Motion</div>
+  <h2 class="h-sec reveal">Eight years of contango and fear, on one slider.</h2>
+  <p class="lede reveal">We chain the consecutive 1-month spreads on a single day to rebuild the <i>relative</i> shape of the curve. Drag through time — watch April 2020 collapse into the deepest super-contango in history.</p>
+
+  <div class="panel reveal" style="margin-top:36px">
+    <div class="scrub">
+      <span class="mono dim">2018</span>
+      <input type="range" id="curveSlider" min="0" value="0"/>
+      <span class="mono dim">2026</span>
+      <span class="date" id="curveDate">—</span>
+    </div>
+    <div id="curveChart"></div>
+    <div class="legend" style="margin-top:14px">
+      <span><i style="background:var(--back)"></i>Backwardation (down-sloping)</span>
+      <span><i style="background:var(--cont)"></i>Contango (up-sloping)</span>
+      <span id="curveRegime" class="mono"></span>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:26px">
+    <div class="card reveal"><div class="num">TENOR LADDER</div><h3>Spread grows with distance</h3>
+      <p>Average |spread| widens monotonically with tenor — the cost of carry stacks. Mean spread by tenor, from our universe:</p>
+      <div id="tenorBars" style="margin-top:16px"></div></div>
+    <div class="card reveal"><div class="num">SEASONALITY</div><h3>The calendar has a memory</h3>
+      <p>Average 1-month spread by front-month. M1–M2 runs <span class="teal">weakest (contango) Mar–Apr</span> (refinery turnarounds, pre-driving) and <span class="gold">strongest (backwardation) Jun–Jul</span> (peak driving demand, Cushing draws).</p>
+      <div id="seasonChart" style="margin-top:16px"></div></div>
+    <div class="card reveal"><div class="num">CARRY ARBITRAGE</div><h3>The no-arb ceiling</h3>
+      <p>Contango can't exceed the full cost of carry, or storage arb kicks in:</p>
+      <div class="formula">Spread ≥ −(Storage + Fin + Ins)<br><span class="dim">// storage ~$0.40–0.60 + fin ~$0.33 /bbl/mo</span><br><span class="teal">// normal floor ≈ −$0.80 to −$1.10/mo</span><br><span class="crim">// Apr-2020: floor broke → past −$6/mo</span></div>
+      <p style="margin-top:12px;font-size:13px">Spread <i>below</i> the floor = crisis regime, <b>not</b> a mean-reversion buy. When contango &gt; carry: <span class="gold">buy front, store, sell back, lock it.</span></p></div>
+  </div>
+</div></section>
+
+<!-- UNIVERSE -->
+<section id="universe"><div class="wrap">
+  <div class="kicker reveal">03 — The Universe</div>
+  <h2 class="h-sec reveal">421 spreads. 48 month-pairs. One liquid core.</h2>
+  <p class="lede reveal">Every dot is a real expiring instrument: x = tenor, y = lifetime volume (log), size = bars, color = average regime. The 1-month tenor carries <b>274M</b> of the <b>400M</b> total volume — that's where the edge is tradeable.</p>
+
+  <div class="filters reveal" style="margin-top:34px" id="tenorFilters">
+    <button class="on" data-t="all">ALL</button>
+    <button data-t="1">1-MONTH</button><button data-t="3">3-MONTH</button>
+    <button data-t="6">6-MONTH</button><button data-t="12">12-MO · DEC–DEC</button>
+  </div>
+  <div class="panel reveal"><div id="scatter"></div>
+    <div class="legend" style="margin-top:10px">
+      <span><i style="background:var(--back)"></i>avg backwardation</span>
+      <span><i style="background:var(--cont)"></i>avg contango</span>
+      <span class="dim">· bubble area ∝ #bars · hover for detail</span></div>
+  </div>
+
+  <div class="panel reveal" style="margin-top:26px">
+    <div class="mono dim" style="font-size:11px;letter-spacing:.2em;margin-bottom:12px">TOP 12 BY LIFETIME VOLUME — click headers to sort</div>
+    <div style="overflow-x:auto"><table id="uniTable"><thead><tr>
+      <th data-k="name">Spread</th><th data-k="sym">Symbol</th><th data-k="tenor">Tenor</th>
+      <th data-k="vol">Volume</th><th data-k="avg">Avg spread</th><th data-k="std">σ</th>
+      <th data-k="min">Min</th><th data-k="max">Max</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<!-- FLAGSHIP TIMESERIES -->
+<section id="reversion" style="background:var(--bg2)"><div class="wrap">
+  <div class="kicker reveal">04 — Mean Reversion</div>
+  <h2 class="h-sec reveal">The spread always comes home.</h2>
+  <p class="lede reveal">A single outright price trends and gaps. A spread breathes around a mean — the statistical foundation of the whole game. Here's a flagship spread's full life with its mean and ±2σ band. Trade the band, not the trend.</p>
+  <div class="panel reveal" style="margin-top:34px">
+    <div class="filters" id="flagPick"></div>
+    <div id="tsChart"></div>
+    <div class="legend" style="margin-top:12px">
+      <span><i style="background:var(--gold)"></i>spread close</span>
+      <span><i style="background:var(--ink-dim)"></i>mean</span>
+      <span><i style="background:rgba(59,184,164,.4)"></i>±2σ band</span>
+      <span id="tsStats" class="mono"></span></div>
+  </div>
+  <p class="big-quote reveal gold" style="margin-top:44px">"Buy the −2σ, sell the mean. The carry pays you to wait."</p>
+</div></section>
+
+<!-- CORRELATION -->
+<section id="corr"><div class="wrap">
+  <div class="kicker reveal">05 — Correlation & Structure</div>
+  <h2 class="h-sec reveal">Spreads move as a family.</h2>
+  <p class="lede reveal">Daily-return correlation of 12 contemporaneous spreads (2022). Adjacent spreads run <b>~0.85+</b> together; distant ones decouple. This is exactly why a <b>butterfly</b> (+1 / −2 / +1) cancels the shared level and isolates pure <i>curvature</i> — the cheapest, lowest-margin way to trade shape.</p>
+  <div class="grid2" style="margin-top:36px;grid-template-columns:1.1fr .9fr">
+    <div class="panel reveal"><div id="heatmap" class="heat"></div></div>
+    <div class="panel reveal">
+      <h3 style="font-size:23px">The 3-factor curve</h3>
+      <p class="dim" style="font-size:15px">PCA of any futures curve collapses to three moves that explain &gt;95% of variance:</p>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+        <div class="formula"><span class="gold">LEVEL</span> <span class="dim">·PC1 ~70%</span> — whole curve shifts. A long spread is nearly immune (both legs move).</div>
+        <div class="formula"><span class="teal">SLOPE</span> <span class="dim">·PC2 ~15%</span> — contango↔backwardation tilt. This is what a <b>calendar spread</b> trades.</div>
+        <div class="formula"><span style="color:var(--blue)">CURVATURE</span> <span class="dim">·PC3 ~7%</span> — the belly bends. This is what a <b>butterfly</b> trades.</div>
+      </div>
+      <p class="dim" style="font-size:14px;margin-top:16px">Because adjacent spreads correlate so tightly (our 2022 set: <span class="gold">ρ ≈ 0.88</span> adjacent), a fly's net exposure to LEVEL and SLOPE ≈ 0 — you hold the cleanest signal on the curve. And SPAN's inter-month credits margin a spread at <mark>~10× less</mark> capital than an outright — the structural edge that makes this viable on a small prop account.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ARBITRAGE PLAYBOOK -->
+<section id="arb" style="background:var(--bg2)"><div class="wrap">
+  <div class="kicker reveal">06 — The Arbitrage Playbook</div>
+  <h2 class="h-sec reveal">Box, fly, carry — the geometry of "free" money.</h2>
+  <p class="lede reveal">Three structures define spread arbitrage. Most are <i>arbitraged away</i> in liquid markets — which is exactly why understanding the no-arb price tells you where mispricing (and risk) actually lives.</p>
+
+  <div class="grid3" style="margin-top:38px">
+    <div class="card reveal">
+      <div class="num">STRUCTURE · 01</div><h3>The Box Spread</h3>
+      <p>A 4-leg options box (bull call + bear put, same strikes/expiry) locks a <b>known payoff</b> = strike width. It's a synthetic zero-coupon loan: SPX European boxes trade <mark>$900M+ notional/day</mark> as a cleared repo market, financing at <span class="gold">SOFR + 20–31 bps</span>. CME has settled options off box rates since Dec 2022.</p>
+      <div class="payoff" id="boxPayoff"></div>
+      <div class="formula">Fair value = (K₂ − K₁) · e^(−rT)<br><span class="dim">// pure arb gone — MMs close it in ms</span><br><span class="crim">// American options ⇒ early assignment</span></div>
+      <p class="src" style="margin-top:10px"><span class="crim">⚠ WSB 2019:</span> $57k loss on a $5k account — used American equity options, got assigned. Boxes are riskless <b>only on European</b> (SPX/ES). <span class="dim">[01_box]</span></p>
+    </div>
+    <div class="card reveal">
+      <div class="num">STRUCTURE · 02</div><h3>The Butterfly (Fly)</h3>
+      <p>+1 near / −2 middle / +1 far. Pure bet on <b>curvature</b> — the 2nd derivative of the curve. It profits when the belly bends vs the wings, with near-zero level/slope risk. Capital edge is huge: SPAN margins a CL fly at <mark>~$200–800</mark> vs <span class="dim">~$6,500</span> for an outright — <span class="gold">90%+ less</span>.</p>
+      <div class="payoff" id="flyPayoff"></div>
+      <div class="formula">Fly = S(t₁,t₂) − S(t₂,t₃)<br>= P₁ − 2·P₂ + P₃<br><span class="dim">// curve encodes physical info ⇒ not</span><br><span class="dim">// fully arbed away (unlike option boxes)</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="num">STRUCTURE · 03</div><h3>Cash-and-Carry</h3>
+      <p>The hard no-arb bound from cost-of-carry. If contango exceeds full carry, buy physical front, store it, sell the back — a <b>locked, financed</b> profit. The 2009 & 2020 floating-storage trades ran this at supertanker scale.</p>
+      <div class="payoff" id="carryPayoff"></div>
+      <div class="formula">F(T) = S · e^((r + u − y)·T)<br><span class="dim">// u = storage, y = convenience yield</span><br><span class="crim">// Apr 2020: Cushing full → CL −$37.63</span></div>
+      <p class="src" style="margin-top:10px">The bound only holds <b>while storage exists</b>. When it runs out, spreads blow past any carry model. <span class="dim">[01_box]</span></p>
+    </div>
+  </div>
+  <p class="src reveal" id="researchNote" style="margin-top:24px"></p>
+</div></section>
+
+<!-- COOK / IDEAS -->
+<section id="cook"><div class="wrap">
+  <div class="kicker reveal">07 — Let's Cook</div>
+  <h2 class="h-sec reveal">Where the edge plausibly lives.</h2>
+  <p class="lede reveal">Brainstormed candidates — each grounded in a structural reason, not a backtest curve-fit. Low turnover by design (the project's hard drawdown constraint). These are hypotheses to test, not signals to trade.</p>
+  <div class="grid2" style="margin-top:36px" id="ideaGrid"></div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="gold mono" style="font-size:14px;letter-spacing:.2em">SPREADS·LAB</div>
+  <div>Data — <span class="dim" id="footData"></span></div>
+  <div>Built from real exchange tick data. All spread stats SQL-aggregated from <span class="gold">spreads.db</span>.</div>
+  <div class="tagwarn">⚠ Educational research artifact. Every number is historical and descriptive — not investment advice, not a live signal. No assumptions: figures trace to the dataset; market mechanics cite primary sources in /research.</div>
+  <div class="dim" style="margin-top:14px">Separate track · independent of the Phase-0–2 backtest work.</div>
+</div></footer>
+
+<script id="spreads-data" type="application/json">__DATA__</script>
+<script>
+const DATA = JSON.parse(document.getElementById('spreads-data').textContent);
+const $ = s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=(n,d=2)=>n==null?'—':(+n).toFixed(d);
+const fmtV=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(0)+'k':v;
+const MC=DATA.meta.month_map;
+const NS='http://www.w3.org/2000/svg';
+function el(t,a={},p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;moveTip(e);}
+function moveTip(e){const x=Math.min(e.clientX+16,innerWidth-280);tip.style.left=x+'px';tip.style.top=(e.clientY+16)+'px';}
+function hideTip(){tip.style.opacity=0;}
+
+/* ---- reveal + count up ---- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+$$('.reveal').forEach(e=>io.observe(e));
+$$('.statbar .n').forEach(n=>{const t=+n.dataset.count,suf=n.dataset.suffix||'';let s=0;const step=t/60;
+  const cio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const tk=setInterval(()=>{s+=step;if(s>=t){s=t;clearInterval(tk);}n.textContent=(t<100?s.toFixed(1):Math.round(s))+suf;},16);cio.unobserve(n);}}));cio.observe(n);});
+
+/* ---- NAME BUILDER ---- */
+const codes=['F','G','H','J','K','M','N','Q','U','V','X','Z'];
+function fillSel(id,def){const s=$(id);codes.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=`${c} · ${MC[c]}`;if(c===def)o.selected=true;s.appendChild(o);});}
+fillSel('#bFront','Z');fillSel('#bBack','Z');
+const ys=$('#bYear');for(let y=24;y<=27;y++){const o=document.createElement('option');o.value=y;o.textContent='20'+y;if(y===25)o.selected=true;ys.appendChild(o);}
+function midx(c){return codes.indexOf(c);}
+function updateBuilder(){
+  const f=$('#bFront').value,b=$('#bBack').value,y=+$('#bYear').value;
+  let by=y, df=midx(f),db=midx(b);
+  if(db<=df) by=y+1; // back leg wraps to next year
+  const sym=`CL${f}${y%10}–CL${b}${by%10}`;
+  $('#bSym').textContent=sym;
+  const ten=(by-y)*12+(db-df);
+  $('#bName').textContent=`${MC[f]}${y} – ${MC[b]}${by}`;
+  let nick='';
+  if(f==='Z'&&b==='Z')nick='the classic "Dec–Dec" red spread';
+  else if(ten===1)nick='1-month — the liquid core';
+  else if(ten===6)nick='6-month structural';
+  $('#bMeta').innerHTML=`<span class="chip">tenor ${ten} mo</span><span class="chip ${ten>=6?'c':'b'}">${ten>=6?'structural':'front'}</span><br>
+   spread = price(${MC[f]}) − price(${MC[b]})<br>${nick?('<span class="gold">'+nick+'</span>'):''}`;
+}
+['#bFront','#bBack','#bYear'].forEach(id=>$(id).addEventListener('change',updateBuilder));updateBuilder();
+
+/* ---- CURVE SCRUBBER ---- */
+const curves=DATA.curves;const cs=$('#curveSlider');cs.max=curves.length-1;
+function drawCurve(i){
+  const c=curves[i];$('#curveDate').textContent=c.date;
+  const W=900,H=340,pad=46;const box=$('#curveChart');box.innerHTML='';
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,style:'width:100%;height:auto'},box);
+  const lv=c.points.map(p=>p.level);const mn=Math.min(...lv),mx=Math.max(...lv);
+  const xs=i=>pad+i*(W-2*pad)/(c.points.length-1);
+  const ys=v=>H-pad-(v-mn)/((mx-mn)||1)*(H-2*pad);
+  // grid
+  for(let g=0;g<=4;g++){const yy=pad+g*(H-2*pad)/4;el('line',{x1:pad,y1:yy,x2:W-pad,y2:yy,stroke:'#1c2723','stroke-width':1},svg);}
+  // regime: front level vs back -> if front(level[0]) > back(last) => backwardation? we chained so rising level = contango
+  const up=lv[lv.length-1]>lv[0];const col=up?getCol('--cont'):getCol('--back');
+  $('#curveRegime').innerHTML=up?'<span class="teal">▲ CONTANGO — back richer</span>':'<span class="gold">▼ BACKWARDATION — front richer</span>';
+  // area
+  let d=`M ${xs(0)} ${ys(lv[0])}`;c.points.forEach((p,k)=>d+=` L ${xs(k)} ${ys(p.level)}`);
+  const area=d+` L ${xs(c.points.length-1)} ${H-pad} L ${xs(0)} ${H-pad} Z`;
+  const grad=el('linearGradient',{id:'cg',x1:0,y1:0,x2:0,y2:1},svg);
+  el('stop',{offset:'0%','stop-color':col,'stop-opacity':.28},grad);el('stop',{offset:'100%','stop-color':col,'stop-opacity':0},grad);
+  el('path',{d:area,fill:'url(#cg)'},svg);
+  el('path',{d,fill:'none',stroke:col,'stroke-width':2.5,'stroke-linejoin':'round'},svg);
+  c.points.forEach((p,k)=>{
+    el('circle',{cx:xs(k),cy:ys(p.level),r:3.5,fill:col},svg);
+    const t=el('text',{x:xs(k),y:H-pad+18,fill:'#9aa39b','font-size':11,'text-anchor':'middle','font-family':'var(--mono)'},svg);t.textContent=p.m;
+  });
+  // y labels
+  [mn,(mn+mx)/2,mx].forEach(v=>{const t=el('text',{x:6,y:ys(v)+3,fill:'#6d776f','font-size':10,'font-family':'var(--mono)'},svg);t.textContent=v.toFixed(1);});
+}
+function getCol(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+cs.addEventListener('input',e=>drawCurve(+e.target.value));drawCurve(0);
+
+/* ---- TENOR BARS ---- */
+(function(){const box=$('#tenorBars');const mx=Math.max(...DATA.tenor_stats.map(t=>t.mean_spread));
+  DATA.tenor_stats.forEach(t=>{const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:10px;margin:7px 0';
+    row.innerHTML=`<span class="mono dim" style="width:42px;font-size:12px">${t.tenor}mo</span>
+      <div style="flex:1;height:18px;background:#0c100e;border-radius:4px;overflow:hidden"><div style="height:100%;width:${t.mean_spread/mx*100}%;background:linear-gradient(90deg,var(--gold),var(--gold-soft))"></div></div>
+      <span class="mono gold" style="width:54px;text-align:right;font-size:12px">$${t.mean_spread.toFixed(2)}</span>`;box.appendChild(row);});})();
+
+/* ---- SEASONALITY ---- */
+(function(){const box=$('#seasonChart');const W=320,H=150,pad=22;const s=DATA.seasonality;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,style:'width:100%'},box);const mx=Math.max(...s.map(d=>d.avg_spread));
+  s.forEach((d,i)=>{const bw=(W-2*pad)/s.length;const x=pad+i*bw;const h=d.avg_spread/mx*(H-2*pad);
+    el('rect',{x:x+2,y:H-pad-h,width:bw-4,height:h,fill:'var(--teal)',opacity:.5+.5*d.avg_spread/mx,rx:2},svg);
+    const t=el('text',{x:x+bw/2,y:H-pad+12,fill:'#6d776f','font-size':8,'text-anchor':'middle','font-family':'var(--mono)'},svg);t.textContent=d.month[0];});})();
+
+/* ---- UNIVERSE SCATTER ---- */
+const uni=DATA.universe;let curT='all';
+function drawScatter(){
+  const box=$('#scatter');box.innerHTML='';const W=900,H=420,pad=58;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,style:'width:100%;height:auto'},box);
+  const pts=uni.filter(d=>(curT==='all'||d.tenor==+curT)&&d.vol>0&&d.avg!=null);
+  const vmax=Math.max(...pts.map(p=>Math.log10(p.vol)));const vmin=Math.min(...pts.map(p=>Math.log10(p.vol)));
+  const tmax=12;const bmax=Math.max(...pts.map(p=>p.n_bars));
+  const xs=t=>pad+(t-0.5)/(tmax)*(W-2*pad);
+  const yj=()=>0;
+  const ys=v=>H-pad-(Math.log10(v)-vmin)/((vmax-vmin)||1)*(H-2*pad);
+  // axes
+  el('line',{x1:pad,y1:H-pad,x2:W-pad,y2:H-pad,stroke:'#2a3631'},svg);
+  el('line',{x1:pad,y1:pad,x2:pad,y2:H-pad,stroke:'#2a3631'},svg);
+  [1,3,6,12].forEach(t=>{const tx=el('text',{x:xs(t),y:H-pad+20,fill:'#9aa39b','font-size':11,'text-anchor':'middle','font-family':'var(--mono)'},svg);tx.textContent=t+'mo';});
+  const ax=el('text',{x:W/2,y:H-12,fill:'#6d776f','font-size':11,'text-anchor':'middle','font-family':'var(--mono)'},svg);ax.textContent='TENOR (months) →';
+  const ay=el('text',{x:14,y:H/2,fill:'#6d776f','font-size':11,'text-anchor':'middle','font-family':'var(--mono)',transform:`rotate(-90 14 ${H/2})`},svg);ay.textContent='LIFETIME VOLUME (log) →';
+  pts.forEach(p=>{
+    const jitter=((p.id*53)%100/100-0.5)*42; // spread points within a tenor column
+    const cx=xs(p.tenor)+jitter, cy=ys(p.vol);
+    const r=4+Math.sqrt(p.n_bars/bmax)*16;
+    const c=p.avg>=0?getCol('--back'):getCol('--cont');
+    const dot=el('circle',{cx,cy,r,fill:c,'fill-opacity':.45,stroke:c,'stroke-opacity':.8},svg);
+    dot.style.cursor='pointer';
+    dot.addEventListener('mouseenter',e=>showTip(e,`<b class="gold">${p.name}</b><br>${p.sym} · ${p.tenor}mo<br>vol ${fmtV(p.vol)} · bars ${fmtV(p.n_bars)}<br>avg ${fmt(p.avg)} · σ ${fmt(p.std)}<br>${p.t0}→${p.t1}`));
+    dot.addEventListener('mousemove',moveTip);dot.addEventListener('mouseleave',hideTip);
+  });
+}
+$$('#tenorFilters button').forEach(b=>b.addEventListener('click',()=>{$$('#tenorFilters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');curT=b.dataset.t;drawScatter();}));
+drawScatter();
+
+/* ---- UNIVERSE TABLE ---- */
+let sortK='vol',sortDir=-1;
+function drawTable(){
+  const tb=$('#uniTable tbody');tb.innerHTML='';
+  const rows=[...uni].sort((a,b)=>{const av=a[sortK],bv=b[sortK];return (av>bv?1:av<bv?-1:0)*sortDir;}).slice(0,12);
+  rows.forEach(r=>{const tr=document.createElement('tr');
+    const c=r.avg>=0?'gold':'teal';
+    tr.innerHTML=`<td>${r.name}</td><td class="dim">${r.sym}</td><td>${r.tenor}mo</td>
+      <td>${fmtV(r.vol)}</td><td class="${c}">${fmt(r.avg)}</td><td>${fmt(r.std)}</td>
+      <td class="dim">${fmt(r.min)}</td><td class="dim">${fmt(r.max)}</td>`;tb.appendChild(tr);});
+}
+$$('#uniTable th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(k===sortK)sortDir*=-1;else{sortK=k;sortDir=(k==='name'||k==='sym')?1:-1;}drawTable();}));
+drawTable();
+
+/* ---- FLAGSHIP TIMESERIES ---- */
+const flags=DATA.flagship;let curFlag=0;
+flags.forEach((f,i)=>{const b=document.createElement('button');b.className='filters'.length&&(i===0?'on':'');b.textContent=`${f.name} · ${f.tenor}mo`;b.dataset.i=i;
+  b.style.cssText='font-family:var(--mono);font-size:12px;padding:8px 16px;border:1px solid var(--line);background:transparent;color:var(--ink-dim);border-radius:30px;cursor:pointer';
+  if(i===0){b.style.background='var(--gold)';b.style.color='#1a1206';}
+  b.addEventListener('click',()=>{curFlag=i;$$('#flagPick button').forEach(x=>{x.style.background='transparent';x.style.color='var(--ink-dim)';});b.style.background='var(--gold)';b.style.color='#1a1206';drawTS();});
+  $('#flagPick').appendChild(b);});
+function drawTS(){
+  const f=flags[curFlag];const box=$('#tsChart');box.innerHTML='';
+  const s=f.series;if(!s.length){box.textContent='no data';return;}
+  const W=900,H=360,pad=50;const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,style:'width:100%;height:auto'},box);
+  const vals=s.map(p=>p[1]);const mean=vals.reduce((a,b)=>a+b,0)/vals.length;
+  const sd=Math.sqrt(vals.reduce((a,b)=>a+(b-mean)**2,0)/vals.length);
+  const mn=Math.min(...vals,mean-2*sd),mx=Math.max(...vals,mean+2*sd);
+  const xs=i=>pad+i*(W-2*pad)/(s.length-1);const ys=v=>H-pad-(v-mn)/((mx-mn)||1)*(H-2*pad);
+  // band
+  el('rect',{x:pad,y:ys(mean+2*sd),width:W-2*pad,height:ys(mean-2*sd)-ys(mean+2*sd),fill:'var(--teal)','fill-opacity':.10},svg);
+  el('line',{x1:pad,y1:ys(mean),x2:W-pad,y2:ys(mean),stroke:'#9aa39b','stroke-dasharray':'4 4','stroke-width':1},svg);
+  el('line',{x1:pad,y1:ys(0),x2:W-pad,y2:ys(0),stroke:'#33413b','stroke-width':1},svg);
+  let d='';s.forEach((p,i)=>d+=(i?' L':'M')+` ${xs(i)} ${ys(p[1])}`);
+  el('path',{d,fill:'none',stroke:'var(--gold)','stroke-width':1.6},svg);
+  // y labels
+  [mn,mean,mx].forEach(v=>{const t=el('text',{x:8,y:ys(v)+3,fill:'#6d776f','font-size':10,'font-family':'var(--mono)'},svg);t.textContent=v.toFixed(2);});
+  // x labels (first/mid/last date)
+  [0,Math.floor(s.length/2),s.length-1].forEach(i=>{const t=el('text',{x:xs(i),y:H-pad+18,fill:'#6d776f','font-size':10,'text-anchor':'middle','font-family':'var(--mono)'},svg);t.textContent=s[i][0];});
+  const lastZ=((vals[vals.length-1]-mean)/sd).toFixed(2);
+  $('#tsStats').innerHTML=`mean ${mean.toFixed(2)} · σ ${sd.toFixed(2)} · last z ${lastZ} · ${s.length} days`;
+}
+drawTS();
+
+/* ---- CORRELATION HEATMAP ---- */
+(function(){const m=DATA.correlation.matrix,lab=DATA.correlation.labels;const box=$('#heatmap');
+  const n=lab.length;box.style.gridTemplateColumns=`repeat(${n},1fr)`;
+  function col(v){if(v==null)return '#1c2723';
+    if(v>=0){const t=v;return `rgba(232,168,56,${.12+t*.85})`;}
+    const t=-v;return `rgba(59,184,164,${.12+t*.85})`;}
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=m[i][j];const c=document.createElement('div');c.className='cellh';
+    c.style.background=col(v);c.textContent=v==null?'':(v).toFixed(1).replace('0.','.');
+    c.style.color=Math.abs(v||0)>.55?'#0b0f0d':'#9aa39b';
+    c.addEventListener('mouseenter',e=>showTip(e,`<b>${lab[i]}</b><br>vs<br><b>${lab[j]}</b><br>ρ = <span class="gold">${v==null?'n/a':v}</span>`));
+    c.addEventListener('mousemove',moveTip);c.addEventListener('mouseleave',hideTip);
+    box.appendChild(c);}
+})();
+
+/* ---- PAYOFF DIAGRAMS ---- */
+function payoffSVG(target,pts,col,labels){
+  const box=$(target);const W=300,H=150,pad=26;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`},box);
+  const ys=pts.map(p=>p[1]);const mn=Math.min(...ys,0),mx=Math.max(...ys,0);
+  const xs=i=>pad+i*(W-2*pad)/(pts.length-1);const yv=v=>H-pad-(v-mn)/((mx-mn)||1)*(H-2*pad);
+  el('line',{x1:pad,y1:yv(0),x2:W-pad,y2:yv(0),stroke:'#33413b','stroke-dasharray':'3 3'},svg);
+  let d='';pts.forEach((p,i)=>d+=(i?' L':'M')+` ${xs(i)} ${yv(p[1])}`);
+  el('path',{d,fill:'none',stroke:col,'stroke-width':2.4,'stroke-linejoin':'round'},svg);
+  pts.forEach((p,i)=>el('circle',{cx:xs(i),cy:yv(p[1]),r:2.6,fill:col},svg));
+  if(labels){const a=el('text',{x:pad,y:H-6,fill:'#6d776f','font-size':9,'font-family':'var(--mono)'},svg);a.textContent=labels[0];
+    const b=el('text',{x:W-pad,y:H-6,fill:'#6d776f','font-size':9,'text-anchor':'end','font-family':'var(--mono)'},svg);b.textContent=labels[1];}
+}
+payoffSVG('#boxPayoff',[[0,1],[1,1],[2,1],[3,1]],getCol('--gold'),['low','high']); // flat locked payoff
+payoffSVG('#flyPayoff',[[0,0],[1,2.2],[2,0]],getCol('--blue'),['wing','wing']); // tent
+payoffSVG('#carryPayoff',[[0,0],[1,.6],[2,1.4],[3,2.4]],getCol('--teal'),['carry','contango']); // rising
+
+/* ---- IDEAS ---- */
+const ideas=[
+ {n:'IDEA · 01',t:'OU z-score band on the 1-mo core',d:'Fit an Ornstein-Uhlenbeck process to the most liquid 1-month spreads (274M vol). Trade only when half-life t½=ln2/θ is under ~10 days. Enter ±1.8–2.0σ, exit ±0.3σ, hard stop ±3.5σ. Carry pays you to wait.',k:'mean-reversion'},
+ {n:'IDEA · 02',t:'Seasonal calendar overlay',d:'Aug/Sep front-month spreads run structurally wider than May (see seasonality chart). Bias the z-score thresholds by calendar month — fade harder against, lighter with, the documented seasonal tilt.',k:'seasonality'},
+ {n:'IDEA · 03',t:'Curvature fly (+1/−2/+1)',d:'A near-pure PC3 (curvature) bet: when adjacent ρ≈0.88 but the belly dislocates, the fly nets ~0 level/slope. ~90% less SPAN margin than an outright — the cheapest shape bet on the board.',k:'butterfly'},
+ {n:'IDEA · 04',t:'Storage-aware carry filter',d:'Only fade contango while |spread| sits inside the cost-of-carry ceiling AND EIA Cushing utilization is comfortable. Near capacity (Apr-2020), OU models had no signal — it was a physical squeeze, not a stat deviation. Stand aside or flip to carry.',k:'risk-overlay'},
+ {n:'IDEA · 05',t:'Kalman dynamic hedge ratio',d:'Static OLS hedge ratios drift during regime changes. A Kalman filter re-estimates the leg ratio each bar — outperforms fixed ratios exactly when the curve reshapes, which is when spreads pay.',k:'stat-arb'},
+ {n:'IDEA · 06',t:'3:2:1 crack-spread cousin',d:'The canonical inter-commodity spread (long 3 CL, short 2 RBOB, short 1 HO) proxies refining margin with strong summer/winter seasonality. CME margins it as one trade. A sibling track once the calendar engine works.',k:'inter-commodity'},
+ {n:'IDEA · 07',t:'EIA Wednesday 10:30 catalyst',d:'The weekly EIA report is the highest signal-to-noise window: the M1–M2 spread moves $0.10–0.40/bbl in the first 60s, and the Cushing sub-inventory line is the most spread-sensitive input. Two modes: ride the initial regime shift, or fade the over-reaction.',k:'event-driven'},
+];
+ideas.forEach(i=>{const c=document.createElement('div');c.className='card reveal';
+  c.innerHTML=`<div class="num">${i.n}</div><h3>${i.t}</h3><p>${i.d}</p><div class="chip b" style="margin-top:14px">${i.k}</div>`;
+  $('#ideaGrid').appendChild(c);io.observe(c);});
+
+$('#footData').textContent=`${DATA.meta.source} · ${DATA.meta.n_spreads} spreads · ${(DATA.meta.n_bars/1e6).toFixed(1)}M bars`;
+$('#researchNote').innerHTML='Deep-dive research (Twitter/Reddit/SSRN/CME) on box, fly & carry arbitrage → see <span class="gold">/research/01–03_*.md</span>. Box-spread financing, SPAN inter-month margin offsets and the 2020 storage blowout documented with primary sources there.';
+</script>
+</body>
+</html>
