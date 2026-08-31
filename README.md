@@ -1,12 +1,21 @@
-# Spreads Lab — CL Calendar-Spread Research & Interactive Site
+# Spreads Lab — the crude curve, decoded
 
-> **Separate track.** Independent of the Phase-0–2 backtest work. A standalone, multi-page
-> site + heavy research for *understanding* crude-oil calendar spreads — gameplay, arbitrage,
-> correlations, quantitative analysis — plus a playable **market-making / EV interview game**.
+**I built this to teach myself how the WTI forward curve actually works.**
 
-## Open it
-Double-click **`index.html`** → the home page links to all 7 rooms. Fully offline
-(real data baked into `assets/data.js`; fonts from Google Fonts CDN).
+Reading about contango and backwardation only got me so far. What I wanted was to *see* the curve
+move — to watch April 2020 invert, to find out which spreads mean-revert and which don't, and to
+understand why a butterfly is a bet on shape rather than on price. So I pulled eight years of
+exchange-quoted spread data and built the thing I wanted to learn from.
+
+It is a study, not a strategy. There is no alpha claim here and no backtest to defend — it is a
+tool for understanding a market, including a playable market-making game that makes adverse
+selection something you feel rather than read about.
+
+**[Open the live site →](https://kalash-somnathe.github.io/spreads-lab/)**
+
+## Running it locally
+Open **`index.html`** — the home page links to all 7 rooms. It works fully offline; real data is
+baked into `assets/data.js` and only the fonts come from a CDN.
 
 ## The 7 pages
 | Page | What |
