@@ -41,14 +41,14 @@
 <section style="background:var(--bg2)"><div class="wrap">
   <div class="kicker reveal">Mean Reversion</div>
   <h2 class="h-sec reveal">The spread always comes home.</h2>
-  <p class="lede reveal">A single outright price trends and gaps. A spread breathes around a mean — the statistical foundation of the whole game. Here's a flagship spread's full life with its mean and ±2σ band. Trade the band, not the trend.</p>
+  <p class="lede reveal">A single outright price trends and gaps. A spread breathes around a mean — the statistical foundation of the whole game. Here's a flagship spread's full life with its mean and ±2σ band. The mean and band are computed once over the whole sample, not on a rolling window, so they use hindsight. Trade the band, not the trend.</p>
   <div class="panel reveal" style="margin-top:34px">
     <div class="filters" id="flagPick"></div>
     <div id="tsChart"></div>
     <div class="legend" style="margin-top:12px">
       <span><i style="background:var(--gold)"></i>spread close</span>
       <span><i style="background:var(--ink-dim)"></i>mean</span>
-      <span><i style="background:rgba(59,184,164,.4)"></i>±2σ band</span>
+      <span><i style="background:rgba(59,184,164,.4)"></i>±2σ band (whole sample)</span>
       <span id="tsStats" class="mono"></span></div>
   </div>
   <p class="big-quote reveal gold" style="margin-top:44px">"Buy the −2σ, sell the mean. The carry pays you to wait."</p>
